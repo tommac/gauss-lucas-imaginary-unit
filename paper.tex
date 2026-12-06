@@ -1,0 +1,837 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.2in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[colorlinks,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\emergencystretch=1.5em
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\aff}{aff}
+\DeclareMathOperator{\spn}{span}
+\newcommand{\Dsym}{D_{\mathrm{sym}}}
+\newcommand{\Cset}{\mathcal{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\HH}{\mathbb{H}}
+\newcommand{\OO}{\mathbb{O}}
+\newcommand{\DD}{\mathbb{D}}
+
+\title[A Gauss--Lucas characterization of the imaginary unit]{A universal Gauss--Lucas characterization of the imaginary unit and the complex plane}
+\author{Tom Maciejewski}
+\address{Independent researcher, New Jersey, USA}
+\email{tommaciejewski4@gmail.com}
+\subjclass[2020]{17A01, 30C15, 12D10, 52A20}
+\keywords{imaginary unit, complex numbers, Gauss--Lucas theorem, unital real algebra,
+dual numbers, split-complex numbers, quaternions}
+
+\begin{document}
+
+\begin{abstract}
+Why must a proper extension of the real numbers introduce a square root of $-1$, rather than a
+nilpotent dual unit ($\varepsilon^2 = 0$), a hyperbolic split-complex unit ($j^2 = +1$), or a
+higher-dimensional algebra? Classical characterizations of $\mathbb{C}$ (Frobenius, Hurwitz,
+Pontryagin, and Mazur--Gelfand) presuppose division-algebra invertibility, associativity,
+finite dimensionality, or a multiplicative norm or topology. We give an algebraic-geometric
+characterization of the relation $i^2 = -1$ among all unital $\mathbb{R}$-algebras---assuming
+no associativity, no commutativity, no absence of zero divisors or nilpotents, no norm or
+topology, and no finite-dimensionality hypothesis. For any unital $\mathbb{R}$-algebra $A$
+with $1_A \neq 0$ and any $a_1, a_2, a_3 \in A$, let $\mathcal{C}(a_1, a_2, a_3)$ denote the
+zero set of the symmetrized cubic derivative
+$\frac{1}{2}\sum_{m \neq n}(w - a_m)\cdot(w - a_n)$. We prove that
+$\emptyset \neq \mathcal{C}(a_1, a_2, a_3) \subseteq \operatorname{conv}\{a_1, a_2, a_3\}$
+holds for all $a_1, a_2, a_3 \in A$ if and only if either $A = \mathbb{R}\cdot 1_A$ or
+$\dim_{\mathbb{R}} A = 2$ with a generator $i \in A$ satisfying $i^2 = -1_A$, so that
+$A \cong \mathbb{C}$. The converse is proved without invoking the Fundamental Theorem of
+Algebra. Moreover, the theorem is doubly sharp: for quadratic polynomials the property holds in
+every unital $\mathbb{R}$-algebra, whereas for cubics weakening universal containment to
+existential containment $\mathcal{C}(a_1, a_2, a_3) \cap \operatorname{conv}\{a_1, a_2, a_3\}
+\neq \emptyset$ admits both the dual numbers $\mathbb{R}[\varepsilon]/(\varepsilon^2)$ and the
+split-complex numbers $\mathbb{R}[j]/(j^2 - 1)$, while still excluding $\mathbb{R}^3$, the
+quaternions $\mathbb{H}$, and the octonions $\mathbb{O}$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+Adjoining an element $i$ subject to the defining equation $i^2 = -1$ transforms the real line
+$\R$ into the complex plane $\C \cong \R[X]/(X^2 + 1)$. Up to isomorphism of unital
+$\R$-algebras, however, there are three two-dimensional commutative extensions of $\R$,
+governed by the sign of the square of a traceless generator: the complex numbers ($i^2 = -1$),
+the dual numbers $\DD = \R[\varepsilon]/(\varepsilon^2)$ ($\varepsilon^2 = 0$), and the
+split-complex or hyperbolic numbers $\R[j]/(j^2 - 1) \cong \R \times \R$ ($j^2 = +1$). Beyond
+dimension two lie commutative product algebras such as $\R^n$ and $\C^n$, matrix rings
+$M_n(\R)$, non-commutative skew-fields such as Hamilton's quaternions $\HH$, non-associative
+division algebras such as the Cayley octonions $\OO$, and infinite-dimensional operator and
+function algebras. What intrinsic property forces the relation $i^2 = -1$ without assuming in
+advance that nonzero elements are invertible?
+
+Four classical theorems answer this question inside restricted subcategories of algebras:
+\begin{enumerate}
+\item Frobenius~\cite{Frobenius1878} proved in 1878 that the only finite-dimensional
+associative division algebras over $\R$ are $\R$, $\C$, and $\HH$ (leaving $\C$ as the unique
+proper commutative member).
+\item Hurwitz~\cite{Hurwitz1898} proved in 1898 that the only unital $\R$-algebras admitting a
+nondegenerate quadratic form satisfying $\|x \cdot y\| = \|x\|\,\|y\|$ are $\R$, $\C$, $\HH$,
+and $\OO$.
+\item Pontryagin~\cite{Pontryagin1932} characterized $\R$, $\C$, and $\HH$ in 1932 as the only
+connected locally compact topological division rings.
+\item Mazur~\cite{Mazur1938} and Gelfand~\cite{Gelfand1941} showed that every normed
+associative real division algebra is isomorphic to $\R$, $\C$, or $\HH$.
+\end{enumerate}
+Every one of these pillars assumes from the outset either multiplicative inverses (directly
+discarding $\DD$, $\R[j]/(j^2-1)$, and $\R^n$ by fiat), associativity, finite dimensionality,
+or an analytic norm or topology.
+
+In a seemingly unrelated vein, the Gauss--Lucas theorem~\cite{Lucas1879,Marden1966} states that
+for every nonconstant complex polynomial $P(z) = \prod_{k=1}^d (z - a_k)$ ($a_k \in \C$), every
+root $w$ of the derivative $P'(w) = 0$ lies in the Euclidean convex hull
+$\conv\{a_1, \dots, a_d\}$. For cubic polynomials ($d = 3$), Siebeck~\cite{Siebeck1864}
+proved in 1864 (in the geometry later popularized by Marden~\cite{Marden1966} and
+Kalman~\cite{Kalman2008}) that the two critical points are precisely the foci of the Steiner
+inellipse tangent to the midpoints of the triangle $\triangle a_1 a_2 a_3$. Two modern lines
+of inquiry have examined converses and extensions of the Gauss--Lucas theorem:
+Nikolov and Sendov~\cite{NikolovSendov2014} fixed the ground field $\C$ and proved that the
+only linear operators $L: \C[z] \to \C[z]$ sending every polynomial $P$ to one whose zeros lie
+in $\conv Z(P)$ (aside from linear functionals) are scalar multiples of $k$-th differentiation
+$c\,d^k/dz^k$ (building on P\'olya--Schur multiplier theory; see Craven and
+Csordas~\cite{CravenCsordas1983}); meanwhile, Ghiloni and Perotti~\cite{GhiloniPerotti2018}
+showed that over the quaternions $\HH$, naive convex-hull containment of slice-regular
+derivatives holds in degree $d = 2$ but fails for $d \ge 3$.
+
+In this paper we pose and solve the dual structural problem: \emph{fixing the differentiation
+rule and varying the ambient algebra $A$ over all unital $\R$-algebras, which algebras satisfy
+the Gauss--Lucas convex-hull property?} Because a general unital $\R$-algebra $(A, +, \cdot,
+1_A)$ need be neither commutative nor associative, we consider for any triple
+$a_1, a_2, a_3 \in A$ the symmetrized cubic critical-point operator
+\begin{equation}\label{eq:Dsym_intro}
+  \Dsym(w; a_1, a_2, a_3)
+  := \frac{1}{2} \sum_{\substack{1 \le m, n \le 3 \\ m \neq n}} (w - a_m) \cdot (w - a_n),
+\end{equation}
+together with its critical-point locus
+$\Cset(a_1, a_2, a_3) := \{w \in A : \Dsym(w; a_1, a_2, a_3) = 0\}$. Notice
+that~\eqref{eq:Dsym_intro} is a sum of \emph{binary} products in $A$, so it is well defined
+without any associativity or parenthesization convention; whenever $A$ is commutative,
+$\Dsym(w; a_1, a_2, a_3) = 3w^2 - 2(a_1 + a_2 + a_3)w + (a_1 a_2 + a_2 a_3 + a_3 a_1)$ is
+literally the formal derivative $P'(w)$ of $P(X) = (X - a_1)(X - a_2)(X - a_3)$. Similarly,
+the real convex hull
+$\conv\{a_1, a_2, a_3\} := \{\lambda_1 a_1 + \lambda_2 a_2 + \lambda_3 a_3 :
+\lambda_k \in \R_{\ge 0},\ \lambda_1 + \lambda_2 + \lambda_3 = 1\}$
+depends only on the underlying $\R$-vector space structure of $A$, requiring no metric, norm,
+or topology.
+
+Our main result shows that universal cubic Gauss--Lucas containment collapses the entire
+category of unital $\R$-algebras to $\R$ and $\C$, forcing $i^2 = -1_A$ from pure convexity
+and $\R$-bilinearity.
+
+\begin{theorem}[Universal cubic Gauss--Lucas characterization of $i^2 = -1$]\label{thm:main}
+Let $(A, +, \cdot, 1_A)$ be any unital $\R$-algebra with $1_A \neq 0$ (not assumed
+associative, commutative, division, normed, or finite-dimensional). Then $A$ satisfies the
+universal cubic Gauss--Lucas property
+\begin{equation}\label{eq:CGL}\tag{CGL}
+  \emptyset \neq \Cset(a_1, a_2, a_3) \subseteq \conv\{a_1, a_2, a_3\}
+  \qquad \text{for all } a_1, a_2, a_3 \in A
+\end{equation}
+if and only if either:
+\begin{enumerate}
+\item $A = \R \cdot 1_A$ ($\dim_{\R} A = 1$), or
+\item $\dim_{\R} A = 2$ and there exists an element $i \in A$ (unique up to sign $\pm i$)
+satisfying $i^2 = -1_A$, so that $A = \R \cdot 1_A \oplus \R \cdot i$ is isomorphic as a unital
+$\R$-algebra to $\C$.
+\end{enumerate}
+In particular, among all proper unital $\R$-algebra extensions $A \supsetneq \R \cdot 1_A$, the
+convex-hull law~\eqref{eq:CGL} holds if and only if $A$ is generated by an imaginary unit
+$i^2 = -1_A$.
+\end{theorem}
+
+Even more strikingly, Theorem~\ref{thm:main} sits at a sharp threshold in both polynomial
+degree and logical quantification. For quadratic polynomials ($d = 2$), the symmetrized
+critical operator $D_2(w; a_1, a_2) := (w - a_2) + (w - a_1) = 2w - (a_1 + a_2)$ has the unique
+zero $\frac{1}{2}a_1 + \frac{1}{2}a_2 \in \conv\{a_1, a_2\}$ in \emph{every} unital
+$\R$-algebra. At degree $d = 3$, weakening the universal inclusion $\emptyset \neq \Cset
+\subseteq \conv$ by a single quantifier to the existential requirement that \emph{at least one}
+critical point lie in $\conv\{a_1, a_2, a_3\}$ admits both two-dimensional rivals of $\C$---the
+dual numbers $\varepsilon^2 = 0$ and the split-complex numbers $j^2 = +1$---while already
+excluding $\R^3$, $\HH$, and $\OO$.
+
+\begin{theorem}[Degree and quantifier sharpness stratification]\label{thm:sharp}
+\leavevmode
+\begin{enumerate}
+\item \emph{Quadratic universality ($d = 2$).} For every unital $\R$-algebra $A$ with
+$1_A \neq 0$ and all $a_1, a_2 \in A$, the quadratic critical set
+$\Cset_2(a_1, a_2) := \{w \in A : (w - a_2) + (w - a_1) = 0\} = \{\frac{1}{2}(a_1 + a_2)\}$ is
+nonempty and contained in $\conv\{a_1, a_2\}$.
+\item \emph{Existential cubic validity on $\DD$ and $\R[j]/(j^2 - 1)$.} Both the dual numbers
+$\DD = \R[\varepsilon]/(\varepsilon^2)$ ($\varepsilon^2 = 0$) and the split-complex numbers
+$\R[j]/(j^2 - 1)$ ($j^2 = +1$) satisfy the existential cubic Gauss--Lucas property
+\begin{equation}\label{eq:ECGL}\tag{ECGL}
+  \Cset(a_1, a_2, a_3) \cap \conv\{a_1, a_2, a_3\} \neq \emptyset
+  \qquad \text{for all } a_1, a_2, a_3 \in A,
+\end{equation}
+yet both violate~\eqref{eq:CGL}:
+\begin{itemize}
+\item in $\DD$, $\Cset(0, \varepsilon, -\varepsilon) = \R \cdot \varepsilon \not\subseteq
+[-\varepsilon, \varepsilon] = \conv\{0, \varepsilon, -\varepsilon\}$;
+\item in $\R[j]/(j^2 - 1)$,
+$\Cset\bigl(0, \frac{3}{2}(1+j), \frac{3}{2}(1-j)\bigr) = \{0, 1+j, 1-j, 2\}$, whose critical
+point $w = 2$ satisfies $2 \notin \conv\bigl\{0, \frac{3}{2}(1+j), \frac{3}{2}(1-j)\bigr\}$.
+\end{itemize}
+\item \emph{Failure of existential containment in dimension at least three.} Neither the
+commutative algebra $\R^3 = \R \times \R \times \R$, nor the quaternions $\HH$, nor the
+octonions $\OO$ satisfies~\eqref{eq:ECGL}. Specifically:
+\begin{itemize}
+\item in $\R^3$, for $a_1 = (3,0,0)$, $a_2 = (0,3,0)$, $a_3 = (0,0,3)$, one has
+$\Cset(a_1, a_2, a_3) \cap \aff\{a_1, a_2, a_3\} = \emptyset$;
+\item in $\HH$ (and hence in $\OO \supset \HH$), for $(a_1, a_2, a_3) = (1 + i, j, k)$, one has
+$\Cset(1 + i, j, k) \cap \aff\{1 + i, j, k\} = \emptyset$.
+\end{itemize}
+\end{enumerate}
+\end{theorem}
+
+Table~\ref{tab:stratification} summarizes the complete algebraic stratification uncovered by
+Theorems~\ref{thm:main} and~\ref{thm:sharp}.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{llccc}
+\toprule
+Unital $\R$-algebra $A$ & Defining relation & $d = 2$ GL & Cubic~\eqref{eq:ECGL} & Cubic~\eqref{eq:CGL} \\
+\midrule
+Real numbers $\R$ & $\dim_{\R} A = 1$ & Yes & Yes & \textbf{Yes} \\
+Complex numbers $\C$ & $i^2 = -1$ & Yes & Yes & \textbf{Yes} \\
+Dual numbers $\DD$ & $\varepsilon^2 = 0$ & Yes & Yes & No \\
+Split-complex $\R[j]/(j^2 - 1)$ & $j^2 = +1$ & Yes & Yes & No \\
+Product algebra $\R^3$ & $e_k^2 = e_k$ ($k=1,2,3$) & Yes & No & No \\
+Quaternions $\HH$ & $i^2 = j^2 = k^2 = ijk = -1$ & Yes & No & No \\
+Octonions $\OO$ & non-associative Cayley & Yes & No & No \\
+\bottomrule
+\end{tabular}
+\caption{Stratification of canonical unital $\R$-algebras under quadratic ($d=2$), existential
+cubic~\eqref{eq:ECGL}, and universal cubic~\eqref{eq:CGL} Gauss--Lucas properties.}
+\label{tab:stratification}
+\end{table}
+
+\begin{remark}[Axiomatic parsimony and non-circularity]\label{rem:noncircular}
+Two features of the proof of Theorem~\ref{thm:main} deserve emphasis. First, in the forward
+direction~\eqref{eq:CGL} $\implies (A \cong \R \text{ or } \C)$, we never assume associativity,
+power-associativity, commutativity, finite dimensionality, or absence of zero divisors; both
+commutativity and associativity emerge automatically at the end once $\dim_{\R} A \le 2$ is
+established. Second, in the converse direction $(A \cong \C \implies \text{\eqref{eq:CGL}})$,
+we \emph{do not invoke the Fundamental Theorem of Algebra}, complex integration, or topological
+winding numbers. Because $\Dsym(w; a_1, a_2, a_3) = 0$ is a quadratic equation in $w$, the
+existence of critical points in $\R \oplus \R i$ follows directly from $i^2 = -1$ and real
+square roots via an explicit algebraic radical formula (Section~\ref{sec:mainproof}).
+\end{remark}
+
+\section{Symmetrized critical points on unital real algebras}\label{sec:prelim}
+
+Throughout this paper, a \emph{unital $\R$-algebra} is a quadruple $(A, +, \cdot, 1_A)$ where
+$(A, +)$ is a vector space over $\R$ (of arbitrary finite or infinite dimension),
+$\cdot : A \times A \to A$ is an $\R$-bilinear multiplication map satisfying
+\[
+  (\lambda x + \mu y) \cdot z = \lambda(x \cdot z) + \mu(y \cdot z), \qquad
+  x \cdot (\lambda y + \mu z) = \lambda(x \cdot y) + \mu(x \cdot z)
+\]
+for all $\lambda, \mu \in \R$ and $x, y, z \in A$, and $1_A \in A \setminus \{0\}$ is a
+two-sided multiplicative identity satisfying $1_A \cdot x = x \cdot 1_A = x$ for all $x \in A$.
+For any $x \in A$, we write $x^2 := x \cdot x$. Because $1_A \neq 0$, the map
+$\lambda \mapsto \lambda 1_A$ embeds $\R$ injectively into $A$ as the central subalgebra
+$\R \cdot 1_A$.
+
+For $a_1, \dots, a_m \in A$, the \emph{affine hull} $\aff\{a_1, \dots, a_m\}$ is the set of
+combinations $\sum_{k=1}^m \lambda_k a_k$ with $\lambda_k \in \R$ and
+$\sum_{k=1}^m \lambda_k = 1$, and the \emph{convex hull} $\conv\{a_1, \dots, a_m\}$ is the
+subset where all $\lambda_k \ge 0$. In particular, for any $u \in A$, we have
+$\conv\{0, u, -u\} = [-1, 1] \cdot u$, while $\conv\{0, u, 1_A\}$ consists of all
+$\alpha u + \beta 1_A$ with $\alpha, \beta \ge 0$ and $\alpha + \beta \le 1$.
+
+\begin{definition}[Symmetrized cubic critical operator]\label{def:Dsym}
+Let $A$ be a unital $\R$-algebra. For $a_1, a_2, a_3 \in A$ and $w \in A$, define
+\begin{equation}\label{eq:Dsym_expanded}
+  \Dsym(w; a_1, a_2, a_3)
+  := \frac{1}{2} \sum_{\substack{1 \le m, n \le 3 \\ m \neq n}} (w - a_m) \cdot (w - a_n)
+  = 3w^2 - (s_1 \cdot w + w \cdot s_1) + s_2,
+\end{equation}
+where $s_1 := a_1 + a_2 + a_3$ and
+$s_2 := \frac{1}{2}\sum_{1 \le m \neq n \le 3} a_m \cdot a_n$. Its zero locus is
+$\Cset(a_1, a_2, a_3) := \{w \in A : \Dsym(w; a_1, a_2, a_3) = 0\}$.
+\end{definition}
+
+To check the second equality in~\eqref{eq:Dsym_expanded} using only $\R$-bilinearity, expand
+each summand $(w - a_m) \cdot (w - a_n) = w^2 - a_m \cdot w - w \cdot a_n + a_m \cdot a_n$. As
+$(m, n)$ ranges over the six ordered pairs of distinct indices in $\{1, 2, 3\}$, the term $w^2$
+occurs six times, each $a_m$ appears twice on the left of $w$ and twice on the right of $w$,
+and $a_m \cdot a_n$ occurs once for each $m \neq n$; dividing by $2$ yields
+$3w^2 - (s_1 \cdot w + w \cdot s_1) + s_2$.
+
+We record how $\Dsym$ and $\Cset$ transform under permutations, central translations by
+$\R \cdot 1_A$, and nonzero real scalings. Notice that for an arbitrary shift $b \in A$,
+translating $w \mapsto w + b$ works even without commutativity or associativity because the
+linear differences $(w + b) - (a_m + b) = w - a_m$ cancel before multiplication.
+
+\begin{lemma}[Translation, scaling, and subalgebra invariance]\label{lem:equivariance}
+Let $A$ be a unital $\R$-algebra, let $a_1, a_2, a_3, b \in A$, and let $\sigma \in S_3$ and
+$\rho \in \R \setminus \{0\}$.
+\begin{enumerate}
+\item For every permutation $\sigma \in S_3$, $\Dsym(w; a_{\sigma(1)}, a_{\sigma(2)}, a_{\sigma(3)})
+= \Dsym(w; a_1, a_2, a_3)$, and hence
+$\Cset(a_{\sigma(1)}, a_{\sigma(2)}, a_{\sigma(3)}) = \Cset(a_1, a_2, a_3)$.
+\item $\Dsym(\rho w + b; \rho a_1 + b, \rho a_2 + b, \rho a_3 + b)
+= \rho^2 \Dsym(w; a_1, a_2, a_3)$, and hence
+$\Cset(\rho a_1 + b, \rho a_2 + b, \rho a_3 + b) = \rho\,\Cset(a_1, a_2, a_3) + b$.
+\item If $B \subseteq A$ is a unital $\R$-subalgebra with $a_1, a_2, a_3 \in B$, then the
+subalgebra locus satisfies $\Cset_B(a_1, a_2, a_3) = \Cset_A(a_1, a_2, a_3) \cap B$.
+Consequently, if~\eqref{eq:CGL} holds in $A$, then $\Cset_B(a_1, a_2, a_3) =
+\Cset_A(a_1, a_2, a_3)$ and $B$ also satisfies~\eqref{eq:CGL}.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Claim~(1) is immediate from the symmetry of the sum over $m \neq n$ in~\eqref{eq:Dsym_expanded}.
+For~(2), $\R$-bilinearity gives
+$((\rho w + b) - (\rho a_m + b)) \cdot ((\rho w + b) - (\rho a_n + b))
+= (\rho(w - a_m)) \cdot (\rho(w - a_n)) = \rho^2 (w - a_m) \cdot (w - a_n)$ for each pair
+$m \neq n$; summing and dividing by $2$ gives the identity, and since $\rho^2 > 0$ in $\R$,
+$\rho^2 x = 0 \iff x = 0$ in the $\R$-vector space $A$. For~(3), if $a_1, a_2, a_3 \in B$, the
+vector subspace $B$ is closed under real convex combinations, so
+$\conv\{a_1, a_2, a_3\} \subseteq B$; if~\eqref{eq:CGL} holds in $A$, then
+$\emptyset \neq \Cset_A(a_1, a_2, a_3) \subseteq \conv\{a_1, a_2, a_3\} \subseteq B$, whence
+$\Cset_B(a_1, a_2, a_3) = \Cset_A(a_1, a_2, a_3) \cap B = \Cset_A(a_1, a_2, a_3)$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:main}}\label{sec:mainproof}
+
+We break the forward implication~\eqref{eq:CGL} $\implies (A \cong \R \text{ or } A \cong \C)$
+into two algebraic lemmas testing~\eqref{eq:CGL} on two 1-parameter families of triples:
+balanced symmetric triples $(0, u, -u)$, which govern square roots in $A$, and unit-anchored
+triples $(0, u, 1_A)$, which force every element of $A$ to satisfy a quadratic equation over
+$\R$.
+
+\begin{lemma}[Square-root rigidity via balanced triples]\label{lem:balanced}
+Let $A$ be a unital $\R$-algebra with $1_A \neq 0$ satisfying~\eqref{eq:CGL}.
+\begin{enumerate}
+\item For every $u \in A$ and every $w \in A$, $\Dsym(w; 0, u, -u) = 3w^2 - u^2$.
+\item If $v \in A$ satisfies $v^2 = 0$, then $v = 0$.
+\item If $u, v \in A$ satisfy $v^2 = u^2$, then $v = u$ or $v = -u$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Set $(a_1, a_2, a_3) = (0, u, -u)$. Then $s_1 = 0 + u + (-u) = 0$, so
+$s_1 \cdot w + w \cdot s_1 = 0$. Moreover, using $\R$-bilinearity (without assuming
+commutativity or associativity),
+\[
+  s_2 = \frac{1}{2}\bigl(0 \cdot u + u \cdot 0 + 0 \cdot (-u) + (-u) \cdot 0
+        + u \cdot (-u) + (-u) \cdot u\bigr) = \frac{1}{2}(-u^2 - u^2) = -u^2.
+\]
+Substituting $s_1 = 0$ and $s_2 = -u^2$ into~\eqref{eq:Dsym_expanded} gives
+$\Dsym(w; 0, u, -u) = 3w^2 - u^2$.
+
+(2) Suppose $v \in A$ satisfies $v^2 = 0$. Applying part~(1) with $u = 0$ and $w = v$ gives
+$\Dsym(v; 0, 0, 0) = 3v^2 - 0 = 0$, so $v \in \Cset(0, 0, 0)$. By~\eqref{eq:CGL},
+$\Cset(0, 0, 0) \subseteq \conv\{0, 0, 0\} = \{0\}$, and therefore $v = 0$.
+
+(3) Suppose $v^2 = u^2$. If $u = 0$, then $v^2 = 0$, so $v = 0 = \pm u$ by part~(2). Suppose
+now that $u \neq 0$, and set $w := \frac{1}{\sqrt{3}} v \in A$. By $\R$-bilinearity,
+$3w^2 = 3 \cdot \frac{1}{3} v^2 = v^2 = u^2$, so $w \in \Cset(0, u, -u)$ by part~(1).
+By~\eqref{eq:CGL},
+\[
+  w \in \Cset(0, u, -u) \subseteq \conv\{0, u, -u\} = [-1, 1] \cdot u.
+\]
+Hence $v = \sqrt{3}\,w = \tau u$ for some real scalar $\tau \in [-\sqrt{3}, \sqrt{3}]$. Squaring
+$v = \tau u$ via $\R$-bilinearity gives $u^2 = v^2 = (\tau u) \cdot (\tau u) = \tau^2 u^2$, so
+$(\tau^2 - 1)u^2 = 0$. Because $u \neq 0$, part~(2) guarantees that $u^2 \neq 0$. In the
+$\R$-vector space $A$, a nonzero vector $u^2$ annihilated by the real scalar $\tau^2 - 1$ must
+have $\tau^2 - 1 = 0$, so $\tau = \pm 1$ and $v = \pm u$.
+\end{proof}
+
+\begin{lemma}[Universal quadraticity via anchored triples]\label{lem:quadratic}
+Let $A$ be a unital $\R$-algebra with $1_A \neq 0$ satisfying~\eqref{eq:CGL}. Then for every
+$u \in A$ there exist real scalars $p, q \in \R$ such that $u^2 = p u + q 1_A$.
+\end{lemma}
+
+\begin{proof}
+Let $u \in A$ be arbitrary and apply~\eqref{eq:CGL} to the triple $(a_1, a_2, a_3) := (0, u, 1_A)$.
+Since $\Cset(0, u, 1_A)$ is nonempty and contained in $\conv\{0, u, 1_A\}$, there exist real
+scalars $\alpha, \beta \ge 0$ with $\alpha + \beta \le 1$ such that $w := \alpha u + \beta 1_A$
+satisfies $\Dsym(w; 0, u, 1_A) = 0$.
+
+For any two elements $p_1 1_A + q_1 u$ and $p_2 1_A + q_2 u$ in $\spn_{\R}\{1_A, u\}$,
+$\R$-bilinearity and the two-sided identity axioms $1_A \cdot 1_A = 1_A$ and
+$1_A \cdot u = u \cdot 1_A = u$ give
+\[
+  (p_1 1_A + q_1 u) \cdot (p_2 1_A + q_2 u)
+  = p_1 p_2 1_A + (p_1 q_2 + q_1 p_2) u + q_1 q_2 u^2.
+\]
+In particular, any two elements of $\spn_{\R}\{1_A, u\}$ commute with each other. Since
+$w = \beta 1_A + \alpha u$, $w - u = \beta 1_A + (\alpha - 1)u$, and
+$w - 1_A = (\beta - 1)1_A + \alpha u$ all belong to $\spn_{\R}\{1_A, u\}$, the equation
+$\Dsym(w; 0, u, 1_A) = 0$ simplifies to
+\begin{align}\label{eq:anchored_quad}
+  0 &= w \cdot (w - u) + w \cdot (w - 1_A) + (w - u) \cdot (w - 1_A) \nonumber\\
+    &= \bigl(2\alpha(\alpha - 1) + \alpha^2\bigr) u^2
+       + \bigl(\beta^2 + 2\beta(\beta - 1)\bigr) 1_A \nonumber\\
+    &\quad + \bigl(3\alpha\beta + \beta(\alpha - 1) + \alpha(\beta - 1) + (\alpha - 1)(\beta - 1)\bigr) u \nonumber\\
+    &= \alpha(3\alpha - 2) u^2 + (6\alpha\beta - 2\alpha - 2\beta + 1) u + \beta(3\beta - 2) 1_A.
+\end{align}
+We examine the real coefficient $\alpha(3\alpha - 2)$ of $u^2$ in~\eqref{eq:anchored_quad}:
+\begin{itemize}
+\item \emph{Case 1: $\alpha = 0$.} Then~\eqref{eq:anchored_quad} reduces to
+$(1 - 2\beta)u + \beta(3\beta - 2)1_A = 0$. If $1 - 2\beta = 0$, then $\beta = \frac{1}{2}$,
+substituting which gives $\frac{1}{2}\bigl(-\frac{1}{2}\bigr)1_A = -\frac{1}{4}1_A = 0$,
+contradicting $1_A \neq 0$. Hence $1 - 2\beta \neq 0$, so $u = \gamma 1_A \in \R \cdot 1_A$ for
+$\gamma := -\beta(3\beta - 2)/(1 - 2\beta)$, and $u^2 = \gamma^2 1_A = 0 \cdot u + \gamma^2 1_A$.
+\item \emph{Case 2: $\alpha = \frac{2}{3}$.} Then~\eqref{eq:anchored_quad} reduces to
+$\bigl(2\beta - \frac{1}{3}\bigr)u + \beta(3\beta - 2)1_A = 0$. If $2\beta - \frac{1}{3} = 0$,
+then $\beta = \frac{1}{6}$, substituting which gives
+$\frac{1}{6}\bigl(-\frac{3}{2}\bigr)1_A = -\frac{1}{4}1_A = 0$, again contradicting
+$1_A \neq 0$. Hence $2\beta - \frac{1}{3} \neq 0$, so again $u \in \R \cdot 1_A$ and
+$u^2 \in \R \cdot 1_A$.
+\item \emph{Case 3: $\alpha(3\alpha - 2) \neq 0$.} Dividing~\eqref{eq:anchored_quad} by the
+nonzero real number $\alpha(3\alpha - 2)$ expresses $u^2 = p u + q 1_A$ with
+$p := -(6\alpha\beta - 2\alpha - 2\beta + 1)/[\alpha(3\alpha - 2)]$ and
+$q := -\beta(3\beta - 2)/[\alpha(3\alpha - 2)]$.
+\end{itemize}
+Thus $u^2 \in \R \cdot u + \R \cdot 1_A$ for every $u \in A$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+$(\Longrightarrow)$ Assume $A$ satisfies~\eqref{eq:CGL}. If $A = \R \cdot 1_A$, then
+$\dim_{\R} A = 1$ and conclusion~(1) holds. Suppose therefore that $A \supsetneq \R \cdot 1_A$.
+
+First, take any element $u \in A \setminus \R \cdot 1_A$. By Lemma~\ref{lem:quadratic}, there
+exist $p, q \in \R$ such that $u^2 = p u + q 1_A$. Define $v := u - \frac{p}{2} 1_A$. Because
+$u \notin \R \cdot 1_A$, we have $v \notin \R \cdot 1_A$ and in particular $v \neq 0$. Using
+$\R$-bilinearity and two-sidedness of $1_A$, we complete the square:
+\[
+  v^2 = \Bigl(u - \frac{p}{2}1_A\Bigr) \cdot \Bigl(u - \frac{p}{2}1_A\Bigr)
+      = u^2 - p u + \frac{p^2}{4}1_A
+      = \Bigl(q + \frac{p^2}{4}\Bigr)1_A
+      =: c\,1_A,
+\]
+where $c := q + \frac{p^2}{4} \in \R$. Since $v \neq 0$, Lemma~\ref{lem:balanced}(2) implies
+$v^2 \neq 0$, so $c \neq 0$. Suppose toward a contradiction that $c > 0$. Setting
+$z := v / \sqrt{c} \in A$, we have $z^2 = \frac{1}{c} v^2 = 1_A = 1_A^2$, whence
+Lemma~\ref{lem:balanced}(3) forces $z = \pm 1_A$ and thus $v = \pm \sqrt{c}\,1_A \in
+\R \cdot 1_A$, contradicting $v \notin \R \cdot 1_A$. Therefore $c < 0$. Setting
+\[
+  i_u := \frac{1}{\sqrt{-c}}\,v = \frac{1}{\sqrt{-c}}\Bigl(u - \frac{p}{2}1_A\Bigr)
+  \in (\R \cdot 1_A + \R \cdot u) \setminus \R \cdot 1_A,
+\]
+we obtain $i_u^2 = \frac{1}{-c}(c\,1_A) = -1_A$.
+
+Now fix one element $u_0 \in A \setminus \R \cdot 1_A$ and put $i := i_{u_0}$, so $i \notin
+\R \cdot 1_A$ and $i^2 = -1_A$. Let $y \in A \setminus \R \cdot 1_A$ be \emph{any} element of
+$A$ outside $\R \cdot 1_A$. Applying the preceding construction to $y$ produces an element
+$i_y \in (\R \cdot 1_A + \R \cdot y) \setminus \R \cdot 1_A$ satisfying $i_y^2 = -1_A = i^2$.
+By Lemma~\ref{lem:balanced}(3), the equation $i_y^2 = i^2$ forces $i_y = \pm i$. Since
+$y$ is a real linear combination of $1_A$ and $i_y$, it follows that
+$y \in \R \cdot 1_A + \R \cdot i$. Because $\{1_A, i\}$ is $\R$-linearly independent (as
+$i \notin \R \cdot 1_A$ and $1_A \neq 0$), we conclude that $A = \R \cdot 1_A \oplus \R \cdot i$
+has $\dim_{\R} A = 2$, and Lemma~\ref{lem:balanced}(3) shows $\pm i$ are the only solutions in
+$A$ to $x^2 = -1_A$. Finally, for any $x_1, y_1, x_2, y_2 \in \R$, $\R$-bilinearity,
+$1_A \cdot i = i \cdot 1_A = i$, and $i^2 = -1_A$ determine the multiplication table on $A$
+completely:
+\[
+  (x_1 1_A + y_1 i) \cdot (x_2 1_A + y_2 i)
+  = (x_1 x_2 - y_1 y_2)1_A + (x_1 y_2 + y_1 x_2)i,
+\]
+so $x 1_A + y i \mapsto x + y i$ is an isomorphism of unital $\R$-algebras $A \xrightarrow{\sim} \C$.
+
+$(\Longleftarrow)$ Conversely, we verify~\eqref{eq:CGL} directly for $A = \C = \R \oplus \R i$
+($i^2 = -1$) and $A = \R$ without using the Fundamental Theorem of Algebra. For $z = x + i y \in \C$
+($x, y \in \R$), put $\bar{z} := x - i y$ and $|z|^2 := z \bar{z} = x^2 + y^2 \ge 0$; if
+$z \neq 0$, then $|z|^2 > 0$ and $z^{-1} := \bar{z}/|z|^2$ satisfies $z z^{-1} = 1$.
+
+Let $a_1, a_2, a_3 \in \C$, with $s_1 = a_1 + a_2 + a_3$ and
+$s_2 = a_1 a_2 + a_2 a_3 + a_3 a_1$. Completing the square in~\eqref{eq:Dsym_expanded} gives
+\[
+  \Dsym(w; a_1, a_2, a_3)
+  = 3w^2 - 2 s_1 w + s_2
+  = 3\Bigl(\bigl(w - \tfrac{1}{3}s_1\bigr)^2 - \zeta\Bigr),
+  \qquad \zeta := \frac{s_1^2 - 3s_2}{9}.
+\]
+Write $\zeta = \xi + i \eta$ with $\xi, \eta \in \R$, set $r := \sqrt{\xi^2 + \eta^2} \ge |\xi|$
+in $\R$, and put $\sigma(\eta) := +1$ if $\eta \ge 0$ and $\sigma(\eta) := -1$ if $\eta < 0$.
+Define $\mu := \sqrt{(r + \xi)/2} \in \R_{\ge 0}$ and
+$\nu := \sigma(\eta)\sqrt{(r - \xi)/2} \in \R$. Using $i^2 = -1$ and $r^2 - \xi^2 = \eta^2$, we
+compute directly in $\R \oplus \R i$:
+\[
+  (\mu + i\nu)^2 = (\mu^2 - \nu^2) + 2 i \mu \nu
+  = \frac{(r + \xi) - (r - \xi)}{2} + i\,\sigma(\eta)\sqrt{r^2 - \xi^2}
+  = \xi + i\,\sigma(\eta)|\eta| = \xi + i\eta = \zeta.
+\]
+Hence $w_\pm := \frac{1}{3}s_1 \pm (\mu + i\nu) \in \C$ satisfy $\Dsym(w_\pm; a_1, a_2, a_3) = 0$,
+proving $\Cset(a_1, a_2, a_3) \neq \emptyset$. (When $a_1, a_2, a_3 \in \R$, we have $\eta = 0$
+and $s_1^2 - 3s_2 = \frac{1}{2}[(a_1 - a_2)^2 + (a_2 - a_3)^2 + (a_3 - a_1)^2] \ge 0$, so
+$\xi \ge 0$, $\nu = 0$, and $w_\pm \in \R$, proving $\Cset_{\R}(a_1, a_2, a_3) \neq \emptyset$
+as well.)
+
+Finally, let $w$ be any element of $\Cset(a_1, a_2, a_3)$. If $w$ equals one of $a_1, a_2, a_3$,
+then $w \in \conv\{a_1, a_2, a_3\}$ is immediate. Otherwise $w - a_k \neq 0$ and
+$|w - a_k|^2 > 0$ for $k = 1, 2, 3$, and multiplying $2\,\Dsym(w; a_1, a_2, a_3) = 0$ by
+$(w - a_1)^{-1}\allowbreak(w - a_2)^{-1}\allowbreak(w - a_3)^{-1}$ yields~\cite{Lucas1879}
+\[
+  0 = \sum_{k=1}^3 (w - a_k)^{-1} = \sum_{k=1}^3 \frac{\overline{w - a_k}}{|w - a_k|^2}.
+\]
+Applying conjugation $z \mapsto \bar{z}$ gives $\sum_{k=1}^3 \frac{w - a_k}{|w - a_k|^2} = 0$.
+Setting $S := \sum_{j=1}^3 |w - a_j|^{-2} > 0$ and $\lambda_k := S^{-1}|w - a_k|^{-2} > 0$, we
+have $\lambda_1 + \lambda_2 + \lambda_3 = 1$ and $w = \sum_{k=1}^3 \lambda_k a_k \in
+\conv\{a_1, a_2, a_3\}$. Thus~\eqref{eq:CGL} holds in $\C$, and whenever $a_1, a_2, a_3 \in \R$
+and $w \in \R$, the same positive weights $\lambda_k = S^{-1}(w - a_k)^{-2}$ express
+$w \in \conv\{a_1, a_2, a_3\}$ in $\R$.
+\end{proof}
+
+\section{Quantifier sharpness on dual and split-complex numbers}\label{sec:sharp2d}
+
+We now prove parts~(1) and~(2) of Theorem~\ref{thm:sharp}, showing why both rival
+two-dimensional unital $\R$-algebras satisfy the existential cubic Gauss--Lucas
+property~\eqref{eq:ECGL} while failing the universal law~\eqref{eq:CGL}.
+
+\subsection*{Quadratic universality and the dual numbers $\DD = \R[\varepsilon]/(\varepsilon^2)$}
+For degree $d = 2$, $(w - a_2) + (w - a_1) = 2w - (a_1 + a_2) = 0$ in any $\R$-vector space $A$
+if and only if $w = \frac{1}{2}a_1 + \frac{1}{2}a_2 \in \conv\{a_1, a_2\}$, proving
+Theorem~\ref{thm:sharp}(1).
+
+Now let $A = \DD = \R \oplus \R\varepsilon$ with $\varepsilon^2 = 0$. Every triple in $\DD$ can
+be written $a_k = X_k + Y_k \varepsilon$ ($X_k, Y_k \in \R$, $k = 1, 2, 3$). Writing
+$w = u + v\varepsilon$ ($u, v \in \R$) and expanding $\Dsym(w; a_1, a_2, a_3) = 0$ via
+$(u_1 + v_1\varepsilon)(u_2 + v_2\varepsilon) = u_1 u_2 + (u_1 v_2 + v_1 u_2)\varepsilon$ gives
+\begin{equation}\label{eq:dual_system}
+  p'(u) = 0 \qquad \text{and} \qquad p''(u)\,v = \sum_{k=1}^3 Y_k \prod_{j \neq k} (u - X_j),
+\end{equation}
+where $p(X) := (X - X_1)(X - X_2)(X - X_3) \in \R[X]$, $p'(u) = \sum_{k=1}^3 \prod_{j \neq k}(u - X_j)$,
+and $p''(u) = 2(3u - X_1 - X_2 - X_3)$.
+
+To verify~\eqref{eq:ECGL} for every triple $(a_1, a_2, a_3) \in \DD^3$, there are three
+multiplicity cases for $(X_1, X_2, X_3)$:
+\begin{enumerate}
+\item \emph{$X_1 = X_2 = X_3 = x_0$.} Choose $w := \frac{1}{3}(a_1 + a_2 + a_3) \in
+\conv\{a_1, a_2, a_3\}$. Then $w - a_k \in \R\varepsilon$ for each $k$, so
+$(w - a_m)(w - a_n) \in \R\varepsilon^2 = \{0\}$ for all $m \neq n$, giving $\Dsym(w) = 0$.
+(Indeed,~\eqref{eq:dual_system} holds for $u = x_0$ and \emph{every} $v \in \R$, so
+$\Cset(a_1, a_2, a_3) = x_0 + \R\varepsilon$ is an entire vertical line!)
+\item \emph{Two real parts coincide: say $X_1 = X_2 \neq X_3$.} Choose the midpoint
+$w := \frac{1}{2}(a_1 + a_2) \in \conv\{a_1, a_2, a_3\}$. Then $(w - a_1) + (w - a_2) = 0$ and
+$w - a_1 = \frac{1}{2}(Y_2 - Y_1)\varepsilon$, so $(w - a_1)(w - a_2) = -\frac{1}{4}(Y_2 - Y_1)^2\varepsilon^2 = 0$.
+Hence $\Dsym(w) = ((w - a_1) + (w - a_2))(w - a_3) + (w - a_1)(w - a_2) = 0$.
+\item \emph{$X_1, X_2, X_3$ are pairwise distinct: say $X_1 < X_2 < X_3$.} By Rolle's theorem
+(or the quadratic formula), $p'(X)$ has a simple root $u \in (X_1, X_2)$, so $u \neq X_k$ for
+all $k$ and $\sum_{k=1}^3 (u - X_k)^{-1} = 0$. Put $S := \sum_{j=1}^3 (u - X_j)^{-2} > 0$ and
+$\lambda_k := S^{-1}(u - X_k)^{-2} > 0$, so $\lambda_1 + \lambda_2 + \lambda_3 = 1$. Since
+$\sum_{k=1}^3 \lambda_k(u - X_k) = S^{-1}\sum_{k=1}^3 (u - X_k)^{-1} = 0$, we have
+$u = \sum_{k=1}^3 \lambda_k X_k$. Define $w := \sum_{k=1}^3 \lambda_k a_k = u + v\varepsilon
+\in \conv\{a_1, a_2, a_3\}$, where $v = \sum_{k=1}^3 \lambda_k Y_k$, so
+$\sum_{k=1}^3 (v - Y_k)(u - X_k)^{-2} = 0$. Dividing $(w - a_m)(w - a_n)$ by $p(u) \neq 0$ and
+using $\varepsilon^2 = 0$, we compute
+\begin{align*}
+  \frac{\Dsym(w)}{p(u)}
+  &= \sum_{k=1}^3 \frac{1}{u - X_k} \prod_{j \neq k} \Bigl(1 + \frac{v - Y_j}{u - X_j}\varepsilon\Bigr) \\
+  &= \sum_{k=1}^3 \frac{1}{u - X_k}
+     + \varepsilon\Biggl[\Bigl(\sum_{k=1}^3 \frac{1}{u - X_k}\Bigr)
+                         \Bigl(\sum_{j=1}^3 \frac{v - Y_j}{u - X_j}\Bigr)
+                         - \sum_{k=1}^3 \frac{v - Y_k}{(u - X_k)^2}\Biggr]
+  = 0.
+\end{align*}
+\end{enumerate}
+Thus $\DD$ satisfies~\eqref{eq:ECGL} unconditionally, while for $(0, \varepsilon, -\varepsilon)$
+case~(1) gives $\Cset(0, \varepsilon, -\varepsilon) = \R\varepsilon \not\subseteq
+[-\varepsilon, \varepsilon] = \conv\{0, \varepsilon, -\varepsilon\}$, violating~\eqref{eq:CGL}.
+
+\subsection*{Split-complex numbers $\R[j]/(j^2 - 1) \cong \R \times \R$}
+Under the unital $\R$-algebra isomorphism $\R[j]/(j^2 - 1) \xrightarrow{\sim} \R \times \R$
+given by $x + y j \mapsto (x + y, x - y)$ (corresponding to the orthogonal idempotents
+$e_\pm = \frac{1}{2}(1 \pm j)$), multiplication is coordinatewise: $(x_1, y_1)(x_2, y_2) =
+(x_1 x_2, y_1 y_2)$. For $a_k = (x_k, y_k) \in \R \times \R$ ($k = 1, 2, 3$), the critical locus
+factors as a Cartesian product:
+\[
+  \Cset(a_1, a_2, a_3) = \Cset_{\R}(x_1, x_2, x_3) \times \Cset_{\R}(y_1, y_2, y_3),
+\]
+a rectangle of (up to) four critical points in $\R^2$. For $a_1 = (0, 0)$, $a_2 = (3, 0)$,
+$a_3 = (0, 3)$---which correspond via $(x, y) \leftrightarrow \frac{x+y}{2} + \frac{x-y}{2}j$ to
+$0, \frac{3}{2}(1+j), \frac{3}{2}(1-j)$---each coordinate polynomial is $X^2(X - 3)$ with
+derivative $3X(X - 2)$, so $\Cset(a_1, a_2, a_3) = \{0, 2\} \times \{0, 2\}$. The critical point
+$(2, 2)$ (corresponding to $w = 2$) has coordinate sum $2 + 2 = 4 > 3$, whereas every point of
+$\conv\{(0,0), (3,0), (0,3)\}$ satisfies $x + y \le 3$; thus~\eqref{eq:CGL} fails.
+
+To prove that \emph{at least one} of the four vertices of
+$\Cset_{\R}(x_1, x_2, x_3) \times \Cset_{\R}(y_1, y_2, y_3)$ nevertheless lies inside the
+triangle $\conv\{a_1, a_2, a_3\}$ for \emph{every} triple in $\R \times \R$, we prepare an
+elementary analytic lemma on the smaller root of the normalized cubic derivative on $[0, 1]$.
+
+\begin{lemma}[Properties of the normalized critical branch]\label{lem:uminus}
+For $s \in [0, 1]$, let $u_-(s) := \frac{1}{3}\bigl(1 + s - \sqrt{1 - s + s^2}\bigr)$ be the
+smaller root of $P_s'(u) = 3u^2 - 2(1 + s)u + s = 0$, where $P_s(X) = X(X - s)(X - 1)$. Then:
+\begin{enumerate}
+\item $\frac{1}{3}s \le u_-(s) \le \frac{1}{3}$ for all $s \in [0, 1]$;
+\item $u_-'(s) > 0$ for all $s \in [0, 1]$;
+\item $s \mapsto u_-(s)/s$ is strictly decreasing on $(0, 1]$;
+\item $s \mapsto (1 - u_-(s))/(1 - s)$ is strictly increasing on $[0, 1)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Put $R(s) := \sqrt{1 - s + s^2} > 0$. Since $1 - s + s^2 = 1 - s(1 - s) \le 1$ and
+$1 - s + s^2 - s^2 = 1 - s \ge 0$ on $[0, 1]$, we have $s \le R(s) \le 1$, which immediately
+gives $\frac{1}{3}s = \frac{1}{3}(1 + s - 1) \le u_-(s) \le \frac{1}{3}(1 + s - s) = \frac{1}{3}$,
+proving~(1). Differentiating $u_-(s)$ gives
+\[
+  u_-'(s) = \frac{1}{3}\Bigl(1 - \frac{2s - 1}{2R(s)}\Bigr)
+          = \frac{2R(s) + 1 - 2s}{6R(s)} > 0
+\]
+for all $s \in [0, 1]$, because $(2R(s))^2 - (2s - 1)^2 = 4(1 - s + s^2) - (4s^2 - 4s + 1) = 3 > 0$,
+proving~(2). For~(3), differentiating $u_-(s)/s$ on $(0, 1]$ yields
+\[
+  \frac{d}{ds}\Bigl(\frac{u_-(s)}{s}\Bigr)
+  = \frac{s u_-'(s) - u_-(s)}{s^2}
+  = \frac{1 - \frac{1}{2}s - R(s)}{3 s^2 R(s)} < 0,
+\]
+since $\bigl(1 - \frac{1}{2}s\bigr)^2 - R(s)^2 = \bigl(1 - s + \frac{1}{4}s^2\bigr) - (1 - s + s^2)
+= -\frac{3}{4}s^2 < 0$ for $s > 0$. Finally, for~(4), differentiating $(1 - u_-(s))/(1 - s)$ on
+$[0, 1)$ gives
+\[
+  \frac{d}{ds}\Bigl(\frac{1 - u_-(s)}{1 - s}\Bigr)
+  = \frac{-(1 - s)u_-'(s) + (1 - u_-(s))}{(1 - s)^2}
+  = \frac{\frac{1}{2}(1 + s) + R(s)}{3(1 - s)^2 R(s)} > 0,
+\]
+completing the proof.
+\end{proof}
+
+\begin{proof}[Proof for the split-complex numbers]
+Let $a_k = (x_k, y_k) \in \R^2$ ($k = 1, 2, 3$).
+
+\emph{Case A: $a_1, a_2, a_3$ are collinear in $\R^2$.} Write $a_k = (x_0 + c_k d_x,
+y_0 + c_k d_y)$ for $(x_0, y_0), (d_x, d_y) \in \R^2$ and $c_1 \le c_2 \le c_3$ in $\R$. Choose
+any $c_* \in \Cset_{\R}(c_1, c_2, c_3) \subseteq [c_1, c_3]$ (which exists and lies in
+$[c_1, c_3]$ by Theorem~\ref{thm:main} over $\R$). If $d_x \neq 0$, Lemma~\ref{lem:equivariance}(2)
+gives $x_0 + c_* d_x \in \Cset_{\R}(x_1, x_2, x_3)$; if $d_x = 0$, then $x_1 = x_2 = x_3 = x_0$,
+so $\Cset_{\R}(x_0, x_0, x_0) = \{x_0\}$ again contains $x_0 + c_* d_x = x_0$. By the identical
+argument on the second coordinate, $y_0 + c_* d_y \in \Cset_{\R}(y_1, y_2, y_3)$. Writing
+$c_* = (1 - \theta)c_1 + \theta c_3$ with $\theta \in [0, 1]$ shows that
+$w := (x_0 + c_* d_x, y_0 + c_* d_y) = (1 - \theta)a_1 + \theta a_3$ lies in
+$\Cset(a_1, a_2, a_3) \cap \conv\{a_1, a_2, a_3\}$.
+
+\emph{Case B: $a_1, a_2, a_3$ are not collinear in $\R^2$.} Then neither $(x_1, x_2, x_3)$ nor
+$(y_1, y_2, y_3)$ is constant. Independent invertible affine maps $x \mapsto \alpha x + \beta$
+and $y \mapsto \gamma y + \delta$ ($\alpha, \gamma \in \R \setminus \{0\}$) act as vector-space
+automorphisms of $\R^2$ (preserving $\conv$) while mapping $\Cset_{\R} \times \Cset_{\R}$
+bijectively onto itself by Lemma~\ref{lem:equivariance}(2). Scaling and translating each
+coordinate to have minimum $0$ and maximum $1$, and permuting $\{a_1, a_2, a_3\}$ so that
+$(x_1, x_2, x_3) = (0, s, 1)$ with $s \in [0, 1]$, the vector $(y_1, y_2, y_3)$ is one of the
+six permutations of $(0, t, 1)$ for some $t \in [0, 1]$:
+\begin{itemize}
+\item $(0, t, 1)$ and $(1, t, 0)$: applying $y \mapsto 1 - y$ to $(1, t, 0)$ gives $(0, 1-t, 1)$,
+so both reduce (after swapping the two coordinates if $s > t$, or if $s = t$ noting collinearity
+is excluded so $s \neq t$) to \emph{Normal Form~II}: $a_1 = (0, 0)$, $a_2 = (s, t)$,
+$a_3 = (1, 1)$ with $0 \le s < t \le 1$;
+\item $(0, 1, t)$, $(t, 1, 0)$, $(1, 0, t)$, and $(t, 0, 1)$: applying $x \mapsto 1 - x$ (and
+reversing indices $1 \leftrightarrow 3$) sends $(0, s, 1) \mapsto (0, 1-s, 1)$ and sends
+$(t, 1, 0) \mapsto (0, 1, t)$ and $(t, 0, 1) \mapsto (1, 0, t)$, while applying $y \mapsto 1 - y$
+sends $(1, 0, t) \mapsto (0, 1, 1-t)$. Thus all four reduce to \emph{Normal Form~I}:
+$a_1 = (0, 0)$, $a_2 = (s, 1)$, $a_3 = (1, t)$ with $s, t \in [0, 1]$ and $s t < 1$ (since
+$s = t = 1$ would give $a_2 = a_3$, violating non-collinearity).
+\end{itemize}
+
+In both normal forms, we select the critical point $w := (u_-(s), u_-(t)) \in
+\Cset(a_1, a_2, a_3)$ and solve $w = \lambda_1 a_1 + \lambda_2 a_2 + \lambda_3 a_3$ with
+$\lambda_1 + \lambda_2 + \lambda_3 = 1$:
+\begin{itemize}
+\item \emph{Normal Form~I} ($a_1 = (0,0)$, $a_2 = (s,1)$, $a_3 = (1,t)$, $s, t \in [0,1]$,
+$1 - s t > 0$). Solving $s\lambda_2 + \lambda_3 = u_-(s)$ and $\lambda_2 + t\lambda_3 = u_-(t)$
+gives
+\[
+  \lambda_2 = \frac{u_-(t) - t\,u_-(s)}{1 - st}, \quad
+  \lambda_3 = \frac{u_-(s) - s\,u_-(t)}{1 - st}, \quad
+  \lambda_1 = \frac{1 - st - (1 - t)u_-(s) - (1 - s)u_-(t)}{1 - st}.
+\]
+By Lemma~\ref{lem:uminus}(1), $u_-(t) \ge \frac{1}{3}t \ge t\,u_-(s)$ and
+$u_-(s) \ge \frac{1}{3}s \ge s\,u_-(t)$, so $\lambda_2 \ge 0$ and $\lambda_3 \ge 0$. Moreover,
+since $u_-(s), u_-(t) \le \frac{1}{3}$, the numerator of $\lambda_1$ is at least
+$1 - st - \frac{1}{3}(1 - t) - \frac{1}{3}(1 - s) = \frac{1}{3}[(1 - st) + s(1 - t) + t(1 - s)] > 0$,
+so $\lambda_1 > 0$. Thus $w \in \conv\{a_1, a_2, a_3\}$.
+\item \emph{Normal Form~II} ($a_1 = (0,0)$, $a_2 = (s,t)$, $a_3 = (1,1)$, $0 \le s < t \le 1$).
+Solving $s\lambda_2 + \lambda_3 = u_-(s)$ and $t\lambda_2 + \lambda_3 = u_-(t)$ gives
+\[
+  \lambda_2 = \frac{u_-(t) - u_-(s)}{t - s}, \quad
+  \lambda_3 = \frac{t\,u_-(s) - s\,u_-(t)}{t - s},
+\]
+and $\lambda_1 = [(1 - s)(1 - u_-(t)) - (1 - t)(1 - u_-(s))]/(t - s)$.
+Because $0 \le s < t \le 1$, Lemma~\ref{lem:uminus}(2) gives $u_-(t) > u_-(s)$, so
+$\lambda_2 > 0$. If $s = 0$, then $u_-(0) = 0$ and $\lambda_3 = 0$; if $s > 0$, then
+$t u_-(s) - s u_-(t) = s t\bigl(\frac{u_-(s)}{s} - \frac{u_-(t)}{t}\bigr) > 0$ by
+Lemma~\ref{lem:uminus}(3), so $\lambda_3 \ge 0$ in both cases. Finally, if $t = 1$, then
+$u_-(1) = \frac{1}{3}$ and $\lambda_1 = \frac{(1 - s)(2/3)}{1 - s} = \frac{2}{3} > 0$; if
+$t < 1$, then $(1 - s)(1 - u_-(t)) - (1 - t)(1 - u_-(s))
+= (1 - s)(1 - t)\bigl(\frac{1 - u_-(t)}{1 - t} - \frac{1 - u_-(s)}{1 - s}\bigr) > 0$ by
+Lemma~\ref{lem:uminus}(4), so $\lambda_1 > 0$. Thus $w \in \conv\{a_1, a_2, a_3\}$.
+\end{itemize}
+This completes the proof of Theorem~\ref{thm:sharp}(2).
+\end{proof}
+
+\section{Failure of existential containment in higher dimensions}\label{sec:higher}
+
+To complete the proof of Theorem~\ref{thm:sharp}, we prove part~(3) on $\R^3$, $\HH$, and $\OO$.
+
+\begin{proof}[Proof of part (3) of Theorem~\ref{thm:sharp}]
+\emph{First, consider $A = \R^3 = \R \times \R \times \R$.} Take $a_1 = (3, 0, 0)$,
+$a_2 = (0, 3, 0)$, and $a_3 = (0, 0, 3)$. Because multiplication in $\R^3$ is coordinatewise
+and each coordinate multiset is $\{3, 0, 0\}$ (corresponding to $X^2(X - 3)$ with derivative
+$3X(X - 2)$), we have $\Cset(a_1, a_2, a_3) = \{0, 2\} \times \{0, 2\} \times \{0, 2\} = \{0, 2\}^3$.
+Every critical point $w = (w_1, w_2, w_3) \in \{0, 2\}^3$ has an \emph{even} coordinate sum
+$w_1 + w_2 + w_3 \in \{0, 2, 4, 6\}$, whereas every point of $\aff\{a_1, a_2, a_3\}$ satisfies
+$w_1 + w_2 + w_3 = 3$. Hence $\Cset(a_1, a_2, a_3) \cap \aff\{a_1, a_2, a_3\} = \emptyset$.
+
+\emph{Second, consider the quaternions $\HH = \R \oplus \R i \oplus \R j \oplus \R k$} (with
+$i^2 = j^2 = k^2 = ijk = -1$) and the triple $(a_1, a_2, a_3) := (1 + i, j, k)$. Here
+$s_1 = 1 + i + j + k$, and since $i, j, k$ pairwise anticommute,
+$s_2 = \frac{1}{2}[(1 + i)(j + k) + (j + k)(1 + i) + jk + kj] = j + k$.
+Any element $w \in \aff\{1 + i, j, k\}$ is parametrized by $(\lambda_1, \lambda_2) \in \R^2$ as
+$w = \lambda_1(1 + i) + \lambda_2 j + (1 - \lambda_1 - \lambda_2)k = \lambda_1 + \mathbf{v}$,
+with pure imaginary part $\mathbf{v} := \lambda_1 i + \lambda_2 j + (1 - \lambda_1 - \lambda_2)k$.
+Put $\mathbf{u} := i + j + k$, so $s_1 = 1 + \mathbf{u}$. For pure imaginary quaternions
+$\mathbf{u}, \mathbf{v}$, we have $\mathbf{v}^2 = -\|\mathbf{v}\|^2$ and
+$\mathbf{u}\mathbf{v} + \mathbf{v}\mathbf{u} = -2\langle \mathbf{u}, \mathbf{v}\rangle$, where
+$\langle \mathbf{u}, \mathbf{v}\rangle = \lambda_1 + \lambda_2 + (1 - \lambda_1 - \lambda_2) = 1$.
+Therefore,
+\begin{align*}
+  3w^2 &= 3\bigl[\lambda_1^2 - \lambda_1^2 - \lambda_2^2 - (1 - \lambda_1 - \lambda_2)^2\bigr]
+          + 6\lambda_1\bigl(\lambda_1 i + \lambda_2 j + (1 - \lambda_1 - \lambda_2)k\bigr), \\
+  s_1 w + w s_1 &= 2\lambda_1 - 2\langle \mathbf{u}, \mathbf{v}\rangle
+                   + 2\lambda_1 \mathbf{u} + 2\mathbf{v}
+                 = (2\lambda_1 - 2) + 2\lambda_1(i + j + k) + 2\mathbf{v}.
+\end{align*}
+Collecting the real coefficients of $\{1, i, j, k\}$ in
+$\Dsym(w; 1 + i, j, k) = 3w^2 - (s_1 w + w s_1) + (j + k) = 0$ yields four real polynomial
+equations in the two real unknowns $(\lambda_1, \lambda_2)$:
+\begin{align}
+  1\text{-component:} &\quad -3\lambda_1^2 - 6\lambda_1\lambda_2 + 4\lambda_1
+                              - 6\lambda_2^2 + 6\lambda_2 - 1 = 0, \label{eq:H_1}\\
+  i\text{-component:} &\quad 6\lambda_1^2 - 4\lambda_1 = 2\lambda_1(3\lambda_1 - 2) = 0, \label{eq:H_i}\\
+  j\text{-component:} &\quad 6\lambda_1\lambda_2 - 2\lambda_1 - 2\lambda_2 + 1 = 0, \label{eq:H_j}\\
+  k\text{-component:} &\quad -6\lambda_1^2 - 6\lambda_1\lambda_2 + 6\lambda_1
+                              + 2\lambda_2 - 1 = 0. \label{eq:H_k}
+\end{align}
+Equation~\eqref{eq:H_i} forces $\lambda_1 = 0$ or $\lambda_1 = \frac{2}{3}$:
+\begin{itemize}
+\item If $\lambda_1 = 0$, then~\eqref{eq:H_j} becomes $-2\lambda_2 + 1 = 0$, forcing
+$\lambda_2 = \frac{1}{2}$; substituting $(\lambda_1, \lambda_2) = (0, \frac{1}{2})$ into the
+left-hand side of~\eqref{eq:H_1} gives $-6\bigl(\frac{1}{4}\bigr) + 6\bigl(\frac{1}{2}\bigr) - 1
+= +\frac{1}{2} \neq 0$.
+\item If $\lambda_1 = \frac{2}{3}$, then~\eqref{eq:H_j} becomes
+$4\lambda_2 - \frac{4}{3} - 2\lambda_2 + 1 = 2\lambda_2 - \frac{1}{3} = 0$, forcing
+$\lambda_2 = \frac{1}{6}$; substituting $(\lambda_1, \lambda_2) = (\frac{2}{3}, \frac{1}{6})$
+into the left-hand side of~\eqref{eq:H_1} gives
+$-\frac{4}{3} - \frac{2}{3} + \frac{8}{3} - \frac{1}{6} + 1 - 1 = +\frac{1}{2} \neq 0$.
+\end{itemize}
+Hence $\Cset_{\HH}(1 + i, j, k) \cap \aff\{1 + i, j, k\} = \emptyset$. Finally, since the
+octonions $\OO$ contain $\HH$ as a unital $\R$-subalgebra, we have
+$\aff\{1 + i, j, k\} \subseteq \HH \subset \OO$, so for any $w \in \aff\{1 + i, j, k\}$, the
+binary products in $\Dsym(w; 1 + i, j, k)$ are evaluated inside $\HH$; thus
+$\Cset_{\OO}(1 + i, j, k) \cap \aff\{1 + i, j, k\}
+= \Cset_{\HH}(1 + i, j, k) \cap \aff\{1 + i, j, k\} = \emptyset$ as well.
+\end{proof}
+
+\begin{example}[Contrast with pure imaginary triples in $\HH$]\label{ex:ijk}
+The real offset $1$ in $a_1 = 1 + i$ is essential in Theorem~\ref{thm:sharp}(3). For the pure
+imaginary orthonormal triple $(i, j, k)$ in $\HH$, we have $s_1 = i + j + k$ and $s_2 = 0$, so
+$\Dsym(w; i, j, k) = 3w^2 - (s_1 w + w s_1) = 0$. Writing $w = a + \mathbf{v}$ ($a \in \R$,
+$\mathbf{v} \in \spn_{\R}\{i, j, k\}$) gives
+$3(a^2 - \|\mathbf{v}\|^2) + 6 a \mathbf{v} = -2\langle s_1, \mathbf{v}\rangle + 2 a s_1$,
+whose imaginary part $2a(3\mathbf{v} - s_1) = 0$ forces either $a = 0$ or
+$\mathbf{v} = \frac{1}{3}s_1$. In the latter branch, $\|\mathbf{v}\|^2 = \frac{1}{3}$ and
+$\langle s_1, \mathbf{v}\rangle = 1$, so the real part becomes
+$3\bigl(a^2 - \frac{1}{3}\bigr) = -2$, i.e.\ $3a^2 = -1$, which has no real solution! Thus
+$a = 0$ is forced, and
+$\Cset_{\HH}(i, j, k) = \{\mathbf{v} \in \spn_{\R}\{i, j, k\} :
+3\|\mathbf{v}\|^2 = 2\langle s_1, \mathbf{v}\rangle\}$ is a two-dimensional sphere in
+$\spn_{\R}\{i, j, k\}$ passing through $0 \notin \conv\{i, j, k\}$ (violating~\eqref{eq:CGL}),
+whose intersection with the simplex $\conv\{i, j, k\}$ is the circle
+$\lambda_1^2 + \lambda_2^2 + \lambda_3^2 = \frac{2}{3}$,
+$\lambda_1 + \lambda_2 + \lambda_3 = 1$. Adding the real scalar $1$ to $i$ tilts the affine
+plane off this sphere and eliminates every root in $\aff\{1 + i, j, k\}$.
+\end{example}
+
+\begin{remark}[Code and verification archive]\label{rem:anc}
+All proofs in this paper are self-contained pen-and-paper arguments. As an independent check,
+the standalone Python~3 script \texttt{anc/verify.py} (standard library only) verifies
+Lemmas~\ref{lem:balanced}, \ref{lem:quadratic}, and~\ref{lem:uminus}, the quaternionic and
+$\R^3$ algebraic systems of Section~\ref{sec:higher}, and tests~\eqref{eq:ECGL} across
+$20{,}000$ random and degenerate triples in $\DD$ and $\R[j]/(j^2 - 1)$. The source,
+verification script, and output log are archived at
+\href{https://doi.org/10.5281/zenodo.24903429}{doi:10.5281/\allowbreak zenodo.\allowbreak 24903429}
+and \url{https://github.com/tommac/gauss-lucas-imaginary-unit}.
+\end{remark}
+
+\begin{thebibliography}{99}
+
+\bibitem{CravenCsordas1983}
+T.~Craven and G.~Csordas, Location of zeros.~I. Real polynomials and entire functions,
+\emph{Illinois J. Math.} \textbf{27} (1983), 244--278,
+\href{https://doi.org/10.1215/ijm/1256046494}{doi:10.1215/\allowbreak ijm/\allowbreak 1256046494}.
+
+\bibitem{Frobenius1878}
+F.~G. Frobenius, Ueber lineare Substitutionen und bilineare Formen,
+\emph{J. Reine Angew. Math.} \textbf{84} (1878), 1--63,
+\href{https://doi.org/10.1515/crll.1878.84.1}{doi:10.1515/\allowbreak crll.1878.84.1}.
+
+\bibitem{Gelfand1941}
+I.~Gelfand, Normierte Ringe, \emph{Mat. Sb. (N.S.)} \textbf{9(51)} (1941), 3--24; reprinted in
+\emph{Izrail M. Gelfand: Collected Papers}, Vol.~I, Springer, 1987,
+\href{https://doi.org/10.1007/978-3-642-61705-8_15}{doi:10.1007/\allowbreak 978-3-642-61705-8\_15}.
+
+\bibitem{GhiloniPerotti2018}
+R.~Ghiloni and A.~Perotti, The quaternionic Gauss--Lucas theorem,
+\emph{Ann. Mat. Pura Appl. (4)} \textbf{197} (2018), 1679--1686,
+\href{https://doi.org/10.1007/s10231-018-0742-z}{doi:10.1007/\allowbreak s10231-018-0742-z}.
+
+\bibitem{Hurwitz1898}
+A.~Hurwitz, \"Uber die Komposition der quadratischen Formen von beliebig vielen Variablen,
+\emph{Nachr. Ges. Wiss. G\"ottingen Math.-Phys. Kl.} (1898), 309--316; reprinted in
+\emph{Mathematische Werke}, Band~II, Birkh\"auser, 1933, pp.~565--571,
+\href{https://doi.org/10.1007/978-3-0348-4160-3_39}{doi:10.1007/\allowbreak 978-3-0348-4160-3\_39}.
+
+\bibitem{Kalman2008}
+D.~Kalman, An elementary proof of Marden's theorem,
+\emph{Amer. Math. Monthly} \textbf{115} (2008), 330--338,
+\href{https://doi.org/10.1080/00029890.2008.11920532}{doi:10.1080/\allowbreak 00029890.2008.11920532}.
+
+\bibitem{Lucas1879}
+F.~Lucas, Sur une application de la m\'ecanique rationnelle \`a la th\'eorie des \'equations,
+\emph{C. R. Acad. Sci. Paris} \textbf{89} (1879), 224--226.
+
+\bibitem{Marden1966}
+M.~Marden, \emph{Geometry of Polynomials}, 2nd ed., Mathematical Surveys, No.~3, American
+Mathematical Society, Providence, RI, 1966,
+\href{https://doi.org/10.1090/surv/003}{doi:10.1090/\allowbreak surv/003}.
+
+\bibitem{Mazur1938}
+S.~Mazur, Sur les anneaux lin\'eaires,
+\emph{C. R. Acad. Sci. Paris} \textbf{207} (1938), 1025--1027.
+
+\bibitem{NikolovSendov2014}
+N.~Nikolov and B.~Sendov, A converse of the Gauss--Lucas theorem,
+\emph{Amer. Math. Monthly} \textbf{121} (2014), 541--544,
+\href{https://doi.org/10.4169/amer.math.monthly.121.06.541}{doi:10.4169/\allowbreak amer.math.monthly.121.06.541}.
+
+\bibitem{Pontryagin1932}
+L.~Pontryagin, \"Uber stetige algebraische K\"orper,
+\emph{Ann. of Math. (2)} \textbf{33} (1932), 163--174,
+\href{https://doi.org/10.2307/1968110}{doi:10.2307/\allowbreak 1968110}.
+
+\bibitem{Siebeck1864}
+J.~Siebeck, Ueber eine neue analytische Behandlungsweise der Brennpunkte,
+\emph{J. Reine Angew. Math.} \textbf{64} (1865), 175--182,
+\href{https://doi.org/10.1515/crll.1865.64.175}{doi:10.1515/\allowbreak crll.1865.64.175}.
+
+\end{thebibliography}
+
+\end{document}

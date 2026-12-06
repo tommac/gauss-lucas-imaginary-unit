@@ -1,0 +1,6 @@
+$ python3 anc/verify.py
+[PASS] 1. Exact rational anchored-triple quadraticity identity verified.
+[PASS] 2. Normalized critical branch u_-(s) and monotonicity derivatives verified.
+[PASS] 3. Existential cubic Gauss-Lucas verified across 20,000 triples in D and R x R.
+[PASS] 4. Exact rational R^3 and Quaternions H counterexamples verified.
+ALL CHECKS PASSED.
