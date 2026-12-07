@@ -1,6 +1,6 @@
 $ python3 anc/verify.py
-[PASS] 1. Exact rational anchored-triple quadraticity identity verified.
-[PASS] 2. Normalized critical branch u_-(s) and monotonicity derivatives verified.
-[PASS] 3. Existential cubic Gauss-Lucas verified across 20,000 triples in D and R x R.
-[PASS] 4. Exact rational R^3 and Quaternions H counterexamples verified.
+Runtime: Python 3.14.6 (macOS-26.7.3-arm64-arm-64bit-Mach-O)
+[PASS] 1. Symbolic anchored-triple identity in Q[alpha,beta,u] and 8-var dual system + (eps,eps,1) regression.
+[PASS] 2. Symbolic Q[s] branch identities, u_-'(s) FD (err=3.82e-11), and 20,000 sampled triples in D and R x R (max_dual_res=3.89e-12).
+[PASS] 3. Exact R^3 parity, symbolic Q[l1,l2] quaternion system, and Q(sqrt(2)) (i,j,k) arc vs. affine circle.
 ALL CHECKS PASSED.

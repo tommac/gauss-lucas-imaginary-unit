@@ -1,7 +1,7 @@
 \documentclass[11pt]{amsart}
 \usepackage[margin=1.2in]{geometry}
-\usepackage{amsmath,amssymb,amsthm,booktabs}
-\usepackage[colorlinks,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[hypertexnames=false,colorlinks,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
 \emergencystretch=1.5em
 
 \newtheorem{theorem}{Theorem}
@@ -36,27 +36,24 @@ dual numbers, split-complex numbers, quaternions}
 \begin{document}
 
 \begin{abstract}
-Why must a proper extension of the real numbers introduce a square root of $-1$, rather than a
-nilpotent dual unit ($\varepsilon^2 = 0$), a hyperbolic split-complex unit ($j^2 = +1$), or a
-higher-dimensional algebra? Classical characterizations of $\mathbb{C}$ (Frobenius, Hurwitz,
-Pontryagin, and Mazur--Gelfand) presuppose division-algebra invertibility, associativity,
-finite dimensionality, or a multiplicative norm or topology. We give an algebraic-geometric
-characterization of the relation $i^2 = -1$ among all unital $\mathbb{R}$-algebras---assuming
-no associativity, no commutativity, no absence of zero divisors or nilpotents, no norm or
-topology, and no finite-dimensionality hypothesis. For any unital $\mathbb{R}$-algebra $A$
-with $1_A \neq 0$ and any $a_1, a_2, a_3 \in A$, let $\mathcal{C}(a_1, a_2, a_3)$ denote the
-zero set of the symmetrized cubic derivative
-$\frac{1}{2}\sum_{m \neq n}(w - a_m)\cdot(w - a_n)$. We prove that
-$\emptyset \neq \mathcal{C}(a_1, a_2, a_3) \subseteq \operatorname{conv}\{a_1, a_2, a_3\}$
+Classical characterizations of the complex numbers $\mathbb{C}$ among real algebras (Frobenius,
+Hurwitz, Pontryagin, and Mazur--Gelfand) presuppose division-algebra invertibility,
+associativity, finite dimensionality, or a multiplicative norm or topology. For any unital
+$\mathbb{R}$-algebra $A$ with $1_A \neq 0$ (not assumed associative, commutative, division,
+normed, or finite-dimensional) and any prescribed triple $(a_1, a_2, a_3) \in A^3$, let
+$\mathcal{C}(a_1, a_2, a_3)$ denote the zero locus of the symmetrized binary-product operator
+$D_{\mathrm{sym}}(w; a_1, a_2, a_3) := \frac{1}{2}\sum_{m \neq n}(w - a_m)\cdot(w - a_n)$. We
+prove that $\emptyset \neq \mathcal{C}(a_1, a_2, a_3) \subseteq \operatorname{conv}\{a_1, a_2, a_3\}$
 holds for all $a_1, a_2, a_3 \in A$ if and only if either $A = \mathbb{R}\cdot 1_A$ or
-$\dim_{\mathbb{R}} A = 2$ with a generator $i \in A$ satisfying $i^2 = -1_A$, so that
-$A \cong \mathbb{C}$. The converse is proved without invoking the Fundamental Theorem of
-Algebra. Moreover, the theorem is doubly sharp: for quadratic polynomials the property holds in
-every unital $\mathbb{R}$-algebra, whereas for cubics weakening universal containment to
-existential containment $\mathcal{C}(a_1, a_2, a_3) \cap \operatorname{conv}\{a_1, a_2, a_3\}
-\neq \emptyset$ admits both the dual numbers $\mathbb{R}[\varepsilon]/(\varepsilon^2)$ and the
-split-complex numbers $\mathbb{R}[j]/(j^2 - 1)$, while still excluding $\mathbb{R}^3$, the
-quaternions $\mathbb{H}$, and the octonions $\mathbb{O}$.
+$\dim_{\mathbb{R}} A = 2$ with a generator $i \in A$ satisfying $i^2 = -1_A$ ($A \cong \mathbb{C}$);
+the forward proof uses only balanced-triple line containment and anchored-triple plane
+intersection (without barycentric positivity), and the converse avoids the Fundamental Theorem
+of Algebra. For degree~$2$ the analogue holds in every unital $\mathbb{R}$-algebra, whereas
+weakening universal to existential cubic containment $\mathcal{C}(a_1, a_2, a_3) \cap
+\operatorname{conv}\{a_1, a_2, a_3\} \neq \emptyset$ admits the dual numbers
+$\mathbb{R}[\varepsilon]/(\varepsilon^2)$ (and every square-zero extension
+$\mathbb{R} \oplus V$ with $V^2 = 0$) as well as $\mathbb{R}[j]/(j^2 - 1)$, while excluding
+$\mathbb{R}^3$, the quaternions $\mathbb{H}$, and the octonions $\mathbb{O}$.
 \end{abstract}
 
 \maketitle
@@ -81,8 +78,9 @@ Four classical theorems answer this question inside restricted subcategories of 
 associative division algebras over $\R$ are $\R$, $\C$, and $\HH$ (leaving $\C$ as the unique
 proper commutative member).
 \item Hurwitz~\cite{Hurwitz1898} proved in 1898 that the only unital $\R$-algebras admitting a
-nondegenerate quadratic form satisfying $\|x \cdot y\| = \|x\|\,\|y\|$ are $\R$, $\C$, $\HH$,
-and $\OO$.
+\emph{positive-definite} quadratic form satisfying $\|x \cdot y\| = \|x\|\,\|y\|$ are $\R$,
+$\C$, $\HH$, and $\OO$ (allowing isotropic nondegenerate composition forms additionally admits
+the split-complex, split-quaternion, and split-octonion algebras).
 \item Pontryagin~\cite{Pontryagin1932} characterized $\R$, $\C$, and $\HH$ in 1932 as the only
 connected locally compact topological division rings.
 \item Mazur~\cite{Mazur1938} and Gelfand~\cite{Gelfand1941} showed that every normed
@@ -95,10 +93,11 @@ or an analytic norm or topology.
 In a seemingly unrelated vein, the Gauss--Lucas theorem~\cite{Lucas1879,Marden1966} states that
 for every nonconstant complex polynomial $P(z) = \prod_{k=1}^d (z - a_k)$ ($a_k \in \C$), every
 root $w$ of the derivative $P'(w) = 0$ lies in the Euclidean convex hull
-$\conv\{a_1, \dots, a_d\}$. For cubic polynomials ($d = 3$), Siebeck~\cite{Siebeck1864}
-proved in 1864 (in the geometry later popularized by Marden~\cite{Marden1966} and
-Kalman~\cite{Kalman2008}) that the two critical points are precisely the foci of the Steiner
-inellipse tangent to the midpoints of the triangle $\triangle a_1 a_2 a_3$. Two modern lines
+$\conv\{a_1, \dots, a_d\}$. For cubic polynomials ($d = 3$) with non-collinear roots,
+Siebeck~\cite{Siebeck1864} proved in Crelle's Journal (dated 1864, published in the 1865 volume;
+see also Marden~\cite{Marden1966} and Kalman~\cite{Kalman2008}) that the two critical points are
+the foci of the Steiner inellipse tangent to the midpoints of the nondegenerate triangle
+$\triangle a_1 a_2 a_3$. Two modern lines
 of inquiry have examined converses and extensions of the Gauss--Lucas theorem:
 Nikolov and Sendov~\cite{NikolovSendov2014} fixed the ground field $\C$ and proved that the
 only linear operators $L: \C[z] \to \C[z]$ sending every polynomial $P$ to one whose zeros lie
@@ -108,22 +107,22 @@ Csordas~\cite{CravenCsordas1983}); meanwhile, Ghiloni and Perotti~\cite{GhiloniP
 showed that over the quaternions $\HH$, naive convex-hull containment of slice-regular
 derivatives holds in degree $d = 2$ but fails for $d \ge 3$.
 
-In this paper we pose and solve the dual structural problem: \emph{fixing the differentiation
-rule and varying the ambient algebra $A$ over all unital $\R$-algebras, which algebras satisfy
-the Gauss--Lucas convex-hull property?} Because a general unital $\R$-algebra $(A, +, \cdot,
-1_A)$ need be neither commutative nor associative, we consider for any triple
-$a_1, a_2, a_3 \in A$ the symmetrized cubic critical-point operator
+In this paper we study a specific structural converse for a fixed symmetrized binary-product
+operator across all unital $\R$-algebras: for any prescribed triple $(a_1, a_2, a_3) \in A^3$,
+define
 \begin{equation}\label{eq:Dsym_intro}
   \Dsym(w; a_1, a_2, a_3)
   := \frac{1}{2} \sum_{\substack{1 \le m, n \le 3 \\ m \neq n}} (w - a_m) \cdot (w - a_n),
 \end{equation}
-together with its critical-point locus
-$\Cset(a_1, a_2, a_3) := \{w \in A : \Dsym(w; a_1, a_2, a_3) = 0\}$. Notice
-that~\eqref{eq:Dsym_intro} is a sum of \emph{binary} products in $A$, so it is well defined
-without any associativity or parenthesization convention; whenever $A$ is commutative,
-$\Dsym(w; a_1, a_2, a_3) = 3w^2 - 2(a_1 + a_2 + a_3)w + (a_1 a_2 + a_2 a_3 + a_3 a_1)$ is
-literally the formal derivative $P'(w)$ of $P(X) = (X - a_1)(X - a_2)(X - a_3)$. Similarly,
-the real convex hull
+together with its zero locus
+$\Cset(a_1, a_2, a_3) := \{w \in A : \Dsym(w; a_1, a_2, a_3) = 0\}$. Because~\eqref{eq:Dsym_intro}
+uses only binary products in $A$, it requires no associativity or parenthesization convention on
+cubic polynomials. When $A$ is commutative and associative, $\Dsym(w; a_1, a_2, a_3) = 3w^2 -
+2(a_1 + a_2 + a_3)w + (a_1 a_2 + a_2 a_3 + a_3 a_1)$ coincides with the formal derivative
+$P'(w)$ of $P(X) = (X - a_1)(X - a_2)(X - a_3)$; note, however, that outside a field (e.g.\ in
+$\R^3$ or $\HH$), the full zero set of $(X - a_1)(X - a_2)(X - a_3)$ can strictly exceed
+$\{a_1, a_2, a_3\}$, whereas~\eqref{eq:Dsym_intro} and $\conv\{a_1, a_2, a_3\}$ are indexed
+directly by the prescribed triple $(a_1, a_2, a_3)$. Similarly, the real convex hull
 $\conv\{a_1, a_2, a_3\} := \{\lambda_1 a_1 + \lambda_2 a_2 + \lambda_3 a_3 :
 \lambda_k \in \R_{\ge 0},\ \lambda_1 + \lambda_2 + \lambda_3 = 1\}$
 depends only on the underlying $\R$-vector space structure of $A$, requiring no metric, norm,
@@ -170,23 +169,26 @@ excluding $\R^3$, $\HH$, and $\OO$.
 $1_A \neq 0$ and all $a_1, a_2 \in A$, the quadratic critical set
 $\Cset_2(a_1, a_2) := \{w \in A : (w - a_2) + (w - a_1) = 0\} = \{\frac{1}{2}(a_1 + a_2)\}$ is
 nonempty and contained in $\conv\{a_1, a_2\}$.
-\item \emph{Existential cubic validity on $\DD$ and $\R[j]/(j^2 - 1)$.} Both the dual numbers
-$\DD = \R[\varepsilon]/(\varepsilon^2)$ ($\varepsilon^2 = 0$) and the split-complex numbers
-$\R[j]/(j^2 - 1)$ ($j^2 = +1$) satisfy the existential cubic Gauss--Lucas property
+\item \emph{Existential cubic validity on $\DD$, $\R \oplus V$ ($V^2 = 0$), and $\R[j]/(j^2 - 1)$.}
+The dual numbers $\DD = \R[\varepsilon]/(\varepsilon^2)$---and more generally every commutative
+square-zero split extension $A = \R \cdot 1_A \oplus V$ with $V^2 = 0$ of arbitrary (finite or
+infinite) real vector-space dimension $\dim_{\R} V \ge 1$---together with the split-complex
+numbers $\R[j]/(j^2 - 1)$ ($j^2 = +1$) satisfy the existential cubic Gauss--Lucas property
 \begin{equation}\label{eq:ECGL}\tag{ECGL}
   \Cset(a_1, a_2, a_3) \cap \conv\{a_1, a_2, a_3\} \neq \emptyset
   \qquad \text{for all } a_1, a_2, a_3 \in A,
 \end{equation}
-yet both violate~\eqref{eq:CGL}:
+yet all of them violate~\eqref{eq:CGL}:
 \begin{itemize}
-\item in $\DD$, $\Cset(0, \varepsilon, -\varepsilon) = \R \cdot \varepsilon \not\subseteq
-[-\varepsilon, \varepsilon] = \conv\{0, \varepsilon, -\varepsilon\}$;
+\item in $\R \cdot 1_A \oplus V$ ($0 \neq \varepsilon \in V$, $V^2 = 0$),
+$\Cset(0, \varepsilon, -\varepsilon) = V \not\subseteq [-\varepsilon, \varepsilon] =
+\conv\{0, \varepsilon, -\varepsilon\}$;
 \item in $\R[j]/(j^2 - 1)$,
 $\Cset\bigl(0, \frac{3}{2}(1+j), \frac{3}{2}(1-j)\bigr) = \{0, 1+j, 1-j, 2\}$, whose critical
 point $w = 2$ satisfies $2 \notin \conv\bigl\{0, \frac{3}{2}(1+j), \frac{3}{2}(1-j)\bigr\}$.
 \end{itemize}
-\item \emph{Failure of existential containment in dimension at least three.} Neither the
-commutative algebra $\R^3 = \R \times \R \times \R$, nor the quaternions $\HH$, nor the
+\item \emph{Examples of existential failure in $\R^3$, $\HH$, and $\OO$.} Neither the
+commutative product algebra $\R^3 = \R \times \R \times \R$, nor the quaternions $\HH$, nor the
 octonions $\OO$ satisfies~\eqref{eq:ECGL}. Specifically:
 \begin{itemize}
 \item in $\R^3$, for $a_1 = (3,0,0)$, $a_2 = (0,3,0)$, $a_3 = (0,0,3)$, one has
@@ -197,8 +199,11 @@ $\Cset(1 + i, j, k) \cap \aff\{1 + i, j, k\} = \emptyset$.
 \end{enumerate}
 \end{theorem}
 
-Table~\ref{tab:stratification} summarizes the complete algebraic stratification uncovered by
-Theorems~\ref{thm:main} and~\ref{thm:sharp}.
+Table~\ref{tab:stratification} summarizes the behavior of these representative unital
+$\R$-algebras under quadratic, existential cubic~\eqref{eq:ECGL}, and universal
+cubic~\eqref{eq:CGL} containment (noting that Theorem~\ref{thm:main} classifies~\eqref{eq:CGL}
+across \emph{all} unital $\R$-algebras, whereas a full classification of all algebras
+satisfying~\eqref{eq:ECGL} remains open).
 
 \begin{table}[ht]
 \centering\small
@@ -208,15 +213,15 @@ Unital $\R$-algebra $A$ & Defining relation & $d = 2$ GL & Cubic~\eqref{eq:ECGL}
 \midrule
 Real numbers $\R$ & $\dim_{\R} A = 1$ & Yes & Yes & \textbf{Yes} \\
 Complex numbers $\C$ & $i^2 = -1$ & Yes & Yes & \textbf{Yes} \\
-Dual numbers $\DD$ & $\varepsilon^2 = 0$ & Yes & Yes & No \\
+Dual / square-zero $\R \oplus V$ & $V^2 = 0$ ($\dim_{\R} V \ge 1$) & Yes & Yes & No \\
 Split-complex $\R[j]/(j^2 - 1)$ & $j^2 = +1$ & Yes & Yes & No \\
 Product algebra $\R^3$ & $e_k^2 = e_k$ ($k=1,2,3$) & Yes & No & No \\
 Quaternions $\HH$ & $i^2 = j^2 = k^2 = ijk = -1$ & Yes & No & No \\
 Octonions $\OO$ & non-associative Cayley & Yes & No & No \\
 \bottomrule
 \end{tabular}
-\caption{Stratification of canonical unital $\R$-algebras under quadratic ($d=2$), existential
-cubic~\eqref{eq:ECGL}, and universal cubic~\eqref{eq:CGL} Gauss--Lucas properties.}
+\caption{Comparison of representative unital $\R$-algebras under quadratic ($d=2$), existential
+cubic~\eqref{eq:ECGL}, and universal cubic~\eqref{eq:CGL} properties for $\Dsym$.}
 \label{tab:stratification}
 \end{table}
 
@@ -404,6 +409,18 @@ $q := -\beta(3\beta - 2)/[\alpha(3\alpha - 2)]$.
 Thus $u^2 \in \R \cdot u + \R \cdot 1_A$ for every $u \in A$.
 \end{proof}
 
+\begin{remark}[Minimal forward tests and relation to real quadratic algebras]\label{rem:quadratic-algebras}
+Notice that the forward proofs of Lemmas~\ref{lem:balanced} and~\ref{lem:quadratic} do not even
+use positivity of the barycentric weights in $\conv\{a_1, a_2, a_3\}$: Lemma~\ref{lem:balanced}
+requires only $\Cset(0, 0, 0) \subseteq \{0\}$ and $\Cset(0, u, -u) \subseteq \R \cdot u$ for
+$u \neq 0$, while Lemma~\ref{lem:quadratic} requires only $\Cset(0, u, 1_A) \cap
+\spn_{\R}\{1_A, u\} \neq \emptyset$. The latter condition forces $A$ to be a \emph{real
+quadratic algebra} (every $u \in A$ satisfies $u^2 = p(u)u + q(u)1_A$), recovering Frobenius's
+starting hypothesis on algebraic elements without assuming associativity, division, or finite
+dimensionality, after which Lemma~\ref{lem:balanced} eliminates nilpotents and non-central
+square roots of $+1_A$ and collapses all imaginary units $i_u^2 = -1_A$ to a single axis $\pm i$.
+\end{remark}
+
 \begin{proof}[Proof of Theorem~\ref{thm:main}]
 $(\Longrightarrow)$ Assume $A$ satisfies~\eqref{eq:CGL}. If $A = \R \cdot 1_A$, then
 $\dim_{\R} A = 1$ and conclusion~(1) holds. Suppose therefore that $A \supsetneq \R \cdot 1_A$.
@@ -497,20 +514,26 @@ We now prove parts~(1) and~(2) of Theorem~\ref{thm:sharp}, showing why both riva
 two-dimensional unital $\R$-algebras satisfy the existential cubic Gauss--Lucas
 property~\eqref{eq:ECGL} while failing the universal law~\eqref{eq:CGL}.
 
-\subsection*{Quadratic universality and the dual numbers $\DD = \R[\varepsilon]/(\varepsilon^2)$}
+\subsection*{Quadratic universality, dual numbers $\DD$, and square-zero extensions $\R \oplus V$}
 For degree $d = 2$, $(w - a_2) + (w - a_1) = 2w - (a_1 + a_2) = 0$ in any $\R$-vector space $A$
 if and only if $w = \frac{1}{2}a_1 + \frac{1}{2}a_2 \in \conv\{a_1, a_2\}$, proving
 Theorem~\ref{thm:sharp}(1).
 
 Now let $A = \DD = \R \oplus \R\varepsilon$ with $\varepsilon^2 = 0$. Every triple in $\DD$ can
-be written $a_k = X_k + Y_k \varepsilon$ ($X_k, Y_k \in \R$, $k = 1, 2, 3$). Writing
-$w = u + v\varepsilon$ ($u, v \in \R$) and expanding $\Dsym(w; a_1, a_2, a_3) = 0$ via
-$(u_1 + v_1\varepsilon)(u_2 + v_2\varepsilon) = u_1 u_2 + (u_1 v_2 + v_1 u_2)\varepsilon$ gives
+be written $a_k = X_k + Y_k \varepsilon$ ($X_k, Y_k \in \R$, $k = 1, 2, 3$). Set
+$p(T) := (T - X_1)(T - X_2)(T - X_3) \in \R[T]$ and $q_k(T) := \prod_{j \neq k}(T - X_j)$, so
+that $P(T) := \prod_{k=1}^3(T - a_k) = p(T) - \varepsilon\sum_{k=1}^3 Y_k q_k(T)$ in $\DD[T]$.
+Differentiating formally in $T$ gives $\Dsym(T; a_1, a_2, a_3) = P'(T) = p'(T) -
+\varepsilon\sum_{k=1}^3 Y_k q_k'(T)$, where $q_k'(T) = \sum_{j \neq k}(T - X_j)$; evaluating at
+$w = u + v\varepsilon$ ($u, v \in \R$) using $p'(u + v\varepsilon) = p'(u) + p''(u)v\varepsilon$
+and $\varepsilon^2 = 0$ yields the exact component equations
 \begin{equation}\label{eq:dual_system}
-  p'(u) = 0 \qquad \text{and} \qquad p''(u)\,v = \sum_{k=1}^3 Y_k \prod_{j \neq k} (u - X_j),
+  p'(u) = 0 \qquad \text{and} \qquad p''(u)\,v = \sum_{k=1}^3 Y_k q_k'(u),
 \end{equation}
-where $p(X) := (X - X_1)(X - X_2)(X - X_3) \in \R[X]$, $p'(u) = \sum_{k=1}^3 \prod_{j \neq k}(u - X_j)$,
-and $p''(u) = 2(3u - X_1 - X_2 - X_3)$.
+where $p'(u) = \sum_{k=1}^3 q_k(u)$ and $p''(u) = 2(3u - X_1 - X_2 - X_3)$. (For instance, on
+the repeated-root triple $X = (0, 0, 1)$, $Y = (1, 1, 0)$, the point $w = \varepsilon$ has
+$u = 0, v = 1$, $p'(0) = 0$, and $p''(0)v = -2 = Y_1 q_1'(0) + Y_2 q_2'(0) + Y_3 q_3'(0)$,
+whereas $\sum_k Y_k q_k(0) = 0$.)
 
 To verify~\eqref{eq:ECGL} for every triple $(a_1, a_2, a_3) \in \DD^3$, there are three
 multiplicity cases for $(X_1, X_2, X_3)$:
@@ -543,9 +566,18 @@ using $\varepsilon^2 = 0$, we compute
   = 0.
 \end{align*}
 \end{enumerate}
-Thus $\DD$ satisfies~\eqref{eq:ECGL} unconditionally, while for $(0, \varepsilon, -\varepsilon)$
-case~(1) gives $\Cset(0, \varepsilon, -\varepsilon) = \R\varepsilon \not\subseteq
-[-\varepsilon, \varepsilon] = \conv\{0, \varepsilon, -\varepsilon\}$, violating~\eqref{eq:CGL}.
+Thus $\DD$ satisfies~\eqref{eq:ECGL} unconditionally. More generally, let $V$ be any nonzero
+real vector space (of arbitrary finite or infinite dimension) and equip $A = \R \cdot 1_A \oplus V$
+with the commutative associative product $(x_1 1_A + \mathbf{y}_1)(x_2 1_A + \mathbf{y}_2) :=
+(x_1 x_2)1_A + (x_1 \mathbf{y}_2 + x_2 \mathbf{y}_1)$ ($V^2 = 0$). Replacing each scalar
+$Y_k \varepsilon$ by a vector $\mathbf{y}_k \in V$ and $v\varepsilon$ by
+$\mathbf{v} = \sum_{k=1}^3 \lambda_k \mathbf{y}_k \in V$ in Cases~(1)--(3) above works verbatim
+because every product of two vectors in $V$ vanishes and the barycentric identities are purely
+$\R$-linear in $\mathbf{y}_1, \mathbf{y}_2, \mathbf{y}_3$; thus $\R \cdot 1_A \oplus V$
+satisfies~\eqref{eq:ECGL} in every dimension (showing that~\eqref{eq:ECGL} has no finite
+dimension cutoff), while for any $0 \neq \varepsilon \in V$ Case~(1) gives
+$\Cset(0, \varepsilon, -\varepsilon) = V \not\subseteq [-\varepsilon, \varepsilon]$,
+violating~\eqref{eq:CGL}.
 
 \subsection*{Split-complex numbers $\R[j]/(j^2 - 1) \cong \R \times \R$}
 Under the unital $\R$-algebra isomorphism $\R[j]/(j^2 - 1) \xrightarrow{\sim} \R \times \R$
@@ -622,8 +654,8 @@ $\Cset(a_1, a_2, a_3) \cap \conv\{a_1, a_2, a_3\}$.
 
 \emph{Case B: $a_1, a_2, a_3$ are not collinear in $\R^2$.} Then neither $(x_1, x_2, x_3)$ nor
 $(y_1, y_2, y_3)$ is constant. Independent invertible affine maps $x \mapsto \alpha x + \beta$
-and $y \mapsto \gamma y + \delta$ ($\alpha, \gamma \in \R \setminus \{0\}$) act as vector-space
-automorphisms of $\R^2$ (preserving $\conv$) while mapping $\Cset_{\R} \times \Cset_{\R}$
+and $y \mapsto \gamma y + \delta$ ($\alpha, \gamma \in \R \setminus \{0\}$) act as invertible
+affine bijections of $\R^2$ (preserving $\conv$) while mapping $\Cset_{\R} \times \Cset_{\R}$
 bijectively onto itself by Lemma~\ref{lem:equivariance}(2). Scaling and translating each
 coordinate to have minimum $0$ and maximum $1$, and permuting $\{a_1, a_2, a_3\}$ so that
 $(x_1, x_2, x_3) = (0, s, 1)$ with $s \in [0, 1]$, the vector $(y_1, y_2, y_3)$ is one of the
@@ -753,23 +785,53 @@ $3\bigl(a^2 - \frac{1}{3}\bigr) = -2$, i.e.\ $3a^2 = -1$, which has no real solu
 $a = 0$ is forced, and
 $\Cset_{\HH}(i, j, k) = \{\mathbf{v} \in \spn_{\R}\{i, j, k\} :
 3\|\mathbf{v}\|^2 = 2\langle s_1, \mathbf{v}\rangle\}$ is a two-dimensional sphere in
-$\spn_{\R}\{i, j, k\}$ passing through $0 \notin \conv\{i, j, k\}$ (violating~\eqref{eq:CGL}),
-whose intersection with the simplex $\conv\{i, j, k\}$ is the circle
-$\lambda_1^2 + \lambda_2^2 + \lambda_3^2 = \frac{2}{3}$,
-$\lambda_1 + \lambda_2 + \lambda_3 = 1$. Adding the real scalar $1$ to $i$ tilts the affine
-plane off this sphere and eliminates every root in $\aff\{1 + i, j, k\}$.
+$\spn_{\R}\{i, j, k\}$ passing through $0 \notin \conv\{i, j, k\}$ (violating~\eqref{eq:CGL}).
+Its intersection with the \emph{affine plane} $\aff\{i, j, k\} = \{\lambda_1 i + \lambda_2 j +
+\lambda_3 k : \lambda_1 + \lambda_2 + \lambda_3 = 1\}$ is the full circle
+$\lambda_1^2 + \lambda_2^2 + \lambda_3^2 = \frac{2}{3}$, $\lambda_1 + \lambda_2 + \lambda_3 = 1$
+(of radius $1/\sqrt{3}$ around $\frac{1}{3}(i + j + k)$, exceeding the triangle's inradius
+$1/\sqrt{6}$), whereas its intersection with the \emph{closed triangle} $\conv\{i, j, k\}$ is
+the nonempty union of three disjoint closed circular arcs obtained by imposing
+$\lambda_1, \lambda_2, \lambda_3 \ge 0$ (containing, e.g.,
+$\frac{1+\sqrt{2}}{3}i + \frac{2-\sqrt{2}}{6}(j+k) \in \conv\{i,j,k\}$, while
+$\frac{2+\sqrt{2}}{6}(i+j) + \frac{1-\sqrt{2}}{3}k$ lies on the affine circle outside
+$\conv\{i,j,k\}$). Replacing $i$ by $1 + i$ simultaneously alters both the affine plane
+$\aff\{a_1, a_2, a_3\}$ and the operator $\Dsym(w; a_1, a_2, a_3)$ itself (introducing a real
+part in $s_1 = 1 + i + j + k$ and a nonzero constant term $s_2 = j + k$), eliminating all roots
+in $\aff\{1 + i, j, k\}$.
 \end{example}
 
-\begin{remark}[Code and verification archive]\label{rem:anc}
-All proofs in this paper are self-contained pen-and-paper arguments. As an independent check,
-the standalone Python~3 script \texttt{anc/verify.py} (standard library only) verifies
-Lemmas~\ref{lem:balanced}, \ref{lem:quadratic}, and~\ref{lem:uminus}, the quaternionic and
-$\R^3$ algebraic systems of Section~\ref{sec:higher}, and tests~\eqref{eq:ECGL} across
-$20{,}000$ random and degenerate triples in $\DD$ and $\R[j]/(j^2 - 1)$. The source,
-verification script, and output log are archived at
-\href{https://doi.org/10.5281/zenodo.24903429}{doi:10.5281/\allowbreak zenodo.\allowbreak 24903429}
+\subsection*{Code and verification archive}\label{rem:anc}
+The classification theorem (Theorem~\ref{thm:main}) and the existential constructions and
+counterexamples (Theorem~\ref{thm:sharp}) rest on the analytic proofs in
+Sections~\ref{sec:prelim}--\ref{sec:higher}. Table~\ref{tab:verification} maps each check in
+the standalone Python~3 script \texttt{anc/verify.py} (standard library only, using explicit
+\texttt{RuntimeError} checks) to its exact polynomial-ring, rational, or sampled-regression
+scope. Offline container replay runs via
+\begin{center}
+\small\texttt{docker run --rm --network=none --cap-drop=ALL --read-only -v "\$PWD":/workspace:ro -w /workspace python:3.12.7-slim python3 -B anc/verify.py}
+\end{center}
+and the source, verification script, and output log are archived at
+\href{https://doi.org/10.5281/zenodo.24956656}{doi:10.5281/\allowbreak zenodo.\allowbreak 24956656}
 and \url{https://github.com/tommac/gauss-lucas-imaginary-unit}.
-\end{remark}
+
+\begin{table}[ht]
+\centering
+\caption{Claim-to-verification inventory separating analytic proofs from symbolic polynomial-ring and sampled checks in \texttt{anc/verify.py}.}\label{tab:verification}
+\footnotesize
+\begin{tabular}{>{\raggedright\arraybackslash}p{3.8cm}>{\raggedright\arraybackslash}p{5.8cm}>{\raggedright\arraybackslash}p{2.7cm}}
+\toprule
+Manuscript component & Evidence in \texttt{anc/verify.py} & Scope \\
+\midrule
+Theorem~\ref{thm:main} \& Lemma~\ref{lem:balanced} & Analytic proof; symbolic $\mathbb{Q}[\alpha,\beta,u]$ identity~\eqref{eq:anchored_quad} & Proof + exact $\mathbb{Q}$-ring \\
+Dual system~\eqref{eq:dual_system} & Symbolic $8$-var $\mathbb{Q}$-ring identity + $(\varepsilon,\varepsilon,1)$ regression & Exact $\mathbb{Q}$-ring + witness \\
+Branch $u_-(s)$ (Lemma~\ref{lem:uminus}) & Symbolic $\mathbb{Q}[s]$ discriminants + $19$-point FD ($<10^{-10}$) & Algebra + spot check \\
+Theorem~\ref{thm:sharp}(2) ($\DD$, $\R\times\R$) & Analytic proof; $10{,}000 + 10{,}000$ seeded float triples & Proof + regression \\
+Theorem~\ref{thm:sharp}(3) ($\R^3$, $\HH$, $\OO$) & Exact $\R^3$ parity; symbolic $\mathbb{Q}[\lambda_1,\lambda_2]$ system~\eqref{eq:H_1}--\eqref{eq:H_k} & Exact $\mathbb{Q}$-ring \\
+Example~\ref{ex:ijk} ($(i,j,k)$ arcs) & Exact $\mathbb{Q}(\sqrt{2})$ circle points inside/outside $\conv\{i,j,k\}$ & Exact $\mathbb{Q}(\sqrt{2})$ \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \begin{thebibliography}{99}
 
