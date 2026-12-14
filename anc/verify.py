@@ -1,32 +1,41 @@
 #!/usr/bin/env python3
 """Standalone verification suite for:
-A universal Gauss-Lucas characterization of the imaginary unit and the complex plane.
+A universal Gauss-Lucas characterization of the imaginary unit and the complex plane (v3.0.0).
 
-Uses only the Python 3 standard library (fractions, math, platform, random, sys) so that
-offline container replay runs with zero external dependencies.
+Uses only the Python 3 standard library (fractions, math, platform, random, sys) with explicit
+RuntimeError guards so that offline container replay runs with zero external dependencies.
 
-Scope (see Table 2 of the manuscript):
-  - Exact symbolic polynomial-ring / rational checks over Q:
-      1. Anchored-triple identity in Q[alpha, beta, u] and boundary specializations (-1/4).
-      2. Corrected dual-number component expansion
+Literal scope of checks (mapped in Table 2 of the manuscript; local algebraic and numerical
+checks supporting, rather than formally certifying, the analytical proofs):
+  - Exact symbolic polynomial-ring / rational / quadratic-field checks over Q and Q(sqrt(2)):
+      1. Anchored-triple polynomial expansion of D_sym(alpha*u + beta, 0, u, 1) in Q[alpha, beta, u]
+         and evaluation of beta*(3*beta - 2) == -1/4 at (alpha, beta) in {(0, 1/2), (2/3, 1/6)}.
+      2. Dual-number component expansion
          D_sym(u + v*eps; X_k + Y_k*eps) == p'(u) + eps*(p''(u)*v - sum_k Y_k q_k'(u))
-         in the 8-variable ring Q[u, v, X1, X2, X3, Y1, Y2, Y3], plus the repeated-root
-         regression case X = (0, 0, 1), Y = (1, 1, 0), w = eps (p''(0)*1 = -2 = sum Y_k q_k'(0),
-         whereas sum Y_k q_k(0) = 0).
-      3. Algebraic positivity/monotonicity identities for u_-(s) in Q[s]:
+         in the 8-variable ring Q[u, v, X1, X2, X3, Y1, Y2, Y3], plus the repeated-real-part
+         witness X = (0, 0, 1), Y = (1, 1, 0), w = eps (distinguishing q_k'(0) from q_k(0)).
+      3. Polynomial numerator identities for u_-(s) in Q[s]:
          4*(1 - s + s^2) - (2*s - 1)^2 == 3 and (1 - s/2)^2 - (1 - s + s^2) == -(3/4)*s^2.
-      4. R^3 parity exclusion on (3 e_1, 3 e_2, 3 e_3) and symbolic 4-component quaternion
-         expansion of D_sym(w; 1 + i, j, k) in Q[lambda_1, lambda_2], plus exact Q(sqrt(2))
-         verification of the three-arc simplex intersection vs. affine circle for (i, j, k).
-  - Deterministic floating-point regression tests (seed = 202605, printed max residuals):
-      5. Finite-difference derivative check for u_-(s) on {k/20 : 1 <= k <= 19}.
-      6. 10,000 triples in D and 10,000 triples in R x R testing the explicit ECGL witnesses.
+      4. Even-sum parity check on the 8 candidate critical points {0, 2}^3 vs. sum == 3 in R^3,
+         symbolic 4-component quaternion expansion of D_sym(w; 1 + i, j, k) in Q[l1, l2] with
+         residual +1/2 at (0, 1/2) and (2/3, 1/6), and purely exact Q(sqrt(2)) verification
+         (including rational square-comparison sign tests, zero float calls) of one interior arc
+         witness and one exterior affine-circle witness for (i, j, k).
+  - Deterministic floating-point spot and regression tests (seed = 202605):
+      5. Finite-difference derivative spot check for u_-(s) on {k/20 : 1 <= k <= 19}, plus
+         direct Normal Form I and Normal Form II tests of the proof's selected critical vertex
+         w = (u_-(s), u_-(t)) and closed-form barycentric weights on a 21 x 21 grid in [0, 1]^2.
+      6. 10,000 sampled triples in D (testing the analytic formula) and 10,000 sampled triples in
+         R x R (searching the 4 critical rectangle vertices).
 """
+from __future__ import annotations
+
 from fractions import Fraction
 import math
 import platform
 import random
 import sys
+from typing import Dict, Tuple
 
 
 def require(cond: bool, msg: str) -> None:
@@ -34,7 +43,7 @@ def require(cond: bool, msg: str) -> None:
         raise RuntimeError(f"VERIFICATION FAILED: {msg}")
 
 
-Poly = dict[tuple[tuple[str, int], ...], Fraction]
+Poly = Dict[Tuple[Tuple[str, int], ...], Fraction]
 
 
 def p_const(c: int | Fraction) -> Poly:
@@ -210,6 +219,51 @@ def verify_uminus_and_2d_sampling() -> None:
         max_fd_err = max(max_fd_err, abs((up - un) / (2.0 * h) - (2.0 * rf + 1.0 - 2.0 * sf) / (6.0 * rf)))
     require(max_fd_err < 1e-10, f"u_-'(s) finite-difference error too large: {max_fd_err}")
 
+    # Direct test of the proof's Normal Form I and Normal Form II selected critical vertex
+    # w = (u_-(s), u_-(t)) and closed-form barycentric weights on {k/20 : 0 <= k <= 20}^2:
+    def u_minus(sv: float) -> float:
+        return (1.0 + sv - math.sqrt(1.0 - sv + sv * sv)) / 3.0
+
+    nf1_checked, nf2_checked = 0, 0
+    grid_vals = [k / 20.0 for k in range(21)]
+    for sv in grid_vals:
+        us = u_minus(sv)
+        for tv in grid_vals:
+            ut = u_minus(tv)
+            if sv * tv < 1.0 - 1e-12:
+                denom = 1.0 - sv * tv
+                lam2 = (ut - tv * us) / denom
+                lam3 = (us - sv * ut) / denom
+                lam1 = (1.0 - sv * tv - (1.0 - tv) * us - (1.0 - sv) * ut) / denom
+                require(
+                    lam1 > -1e-15 and lam2 >= -1e-15 and lam3 >= -1e-15,
+                    f"NF-I selected vertex failed nonnegativity at (s,t)=({sv},{tv})",
+                )
+                require(
+                    abs((lam1 + lam2 + lam3) - 1.0) < 1e-14
+                    and abs((sv * lam2 + lam3) - us) < 1e-14
+                    and abs((lam2 + tv * lam3) - ut) < 1e-14,
+                    "NF-I barycentric reconstruction failed",
+                )
+                nf1_checked += 1
+            if sv + 1e-12 < tv:
+                denom = tv - sv
+                lam2 = (ut - us) / denom
+                lam3 = (tv * us - sv * ut) / denom
+                lam1 = ((1.0 - sv) * (1.0 - ut) - (1.0 - tv) * (1.0 - us)) / denom
+                require(
+                    lam1 > -1e-15 and lam2 > -1e-15 and lam3 >= -1e-15,
+                    f"NF-II selected vertex failed nonnegativity at (s,t)=({sv},{tv})",
+                )
+                require(
+                    abs((lam1 + lam2 + lam3) - 1.0) < 1e-14
+                    and abs((sv * lam2 + lam3) - us) < 1e-14
+                    and abs((tv * lam2 + lam3) - ut) < 1e-14,
+                    "NF-II barycentric reconstruction failed",
+                )
+                nf2_checked += 1
+    require(nf1_checked == 440 and nf2_checked == 210, "Unexpected NF-I/NF-II grid counts")
+
     # 2. Sampled floating-point witness regression across 10,000 triples in D and 10,000 in R x R (seed=202605):
     rng = random.Random(202605)
     max_dual_res = 0.0
@@ -287,6 +341,7 @@ def verify_uminus_and_2d_sampling() -> None:
 
     print(
         f"[PASS] 2. Symbolic Q[s] branch identities, u_-'(s) FD (err={max_fd_err:.2e}), "
+        f"NF-I/II selected vertex ({nf1_checked}+{nf2_checked} grid pts), "
         f"and 20,000 sampled triples in D and R x R (max_dual_res={max_dual_res:.2e})."
     )
 
@@ -341,13 +396,25 @@ def verify_higher_dim_and_quaternions() -> None:
         val_real = -3 * l1_q * l1_q - 6 * l1_q * l2_q + 4 * l1_q - 6 * l2_q * l2_q + 6 * l2_q - 1
         require(val_real == Fraction(1, 2), "real component residual at candidate root != +1/2")
 
-    # 3. Example (i, j, k): affine circle sum(lam_k^2) = 2/3, sum(lam_k) = 1 vs. closed triangle lam_k >= 0
-    #    In Q(sqrt(2)), represent x = a + b*sqrt(2) as (a, b):
+    # 3. Example (i, j, k): exact Q(sqrt(2)) verification of one interior simplex point and one
+    #    exterior affine-circle point, using exact rational square comparisons for signs (zero float calls):
     def q2_sq(x):
         return (x[0] * x[0] + 2 * x[1] * x[1], 2 * x[0] * x[1])
 
     def q2_add(x, y):
         return (x[0] + y[0], x[1] + y[1])
+
+    def q2_is_pos(x) -> bool:
+        a, b = x
+        if a == 0 and b == 0:
+            return False
+        if a >= 0 and b >= 0:
+            return True
+        if a <= 0 and b <= 0:
+            return False
+        if a > 0 and b < 0:
+            return a * a > 2 * b * b
+        return 2 * b * b > a * a
 
     # Inside conv{i,j,k}: ((1 + sqrt(2))/3, (2 - sqrt(2))/6, (2 - sqrt(2))/6) has all lam_k > 0
     inside_pt = [(Fraction(1, 3), Fraction(1, 3)), (Fraction(1, 3), Fraction(-1, 6)), (Fraction(1, 3), Fraction(-1, 6))]
@@ -358,10 +425,13 @@ def verify_higher_dim_and_quaternions() -> None:
         s_sq = q2_add(q2_add(q2_sq(pt[0]), q2_sq(pt[1])), q2_sq(pt[2]))
         require(s_lin == (Fraction(1), Fraction(0)) and s_sq == (Fraction(2, 3), Fraction(0)),
                 "Q(sqrt(2)) circle point failed sum=1 or sum_sq=2/3")
-    require(float(inside_pt[2][0]) + float(inside_pt[2][1]) * math.sqrt(2.0) > 0.0, "inside arc point must have lam_k > 0")
-    require(float(outside_pt[2][0]) + float(outside_pt[2][1]) * math.sqrt(2.0) < 0.0, "outside circle point must have lam_3 < 0")
+    require(all(q2_is_pos(c) for c in inside_pt), "exact Q(sqrt(2)) sign check: inside point must have all lam_k > 0")
+    require(
+        q2_is_pos(outside_pt[0]) and q2_is_pos(outside_pt[1]) and q2_is_pos((-outside_pt[2][0], -outside_pt[2][1])),
+        "exact Q(sqrt(2)) sign check: outside circle point must have lam_1, lam_2 > 0 > lam_3",
+    )
 
-    print("[PASS] 3. Exact R^3 parity, symbolic Q[l1,l2] quaternion system, and Q(sqrt(2)) (i,j,k) arc vs. affine circle.")
+    print("[PASS] 3. Candidate-set R^3 parity, symbolic Q[l1,l2] quaternion system, and exact Q(sqrt(2)) circle-witness sign checks.")
 
 
 if __name__ == "__main__":

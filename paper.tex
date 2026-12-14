@@ -3,6 +3,7 @@
 \usepackage{amsmath,amssymb,amsthm,booktabs,array}
 \usepackage[hypertexnames=false,colorlinks,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
 \emergencystretch=1.5em
+\raggedbottom
 
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
@@ -37,23 +38,24 @@ dual numbers, split-complex numbers, quaternions}
 
 \begin{abstract}
 Classical characterizations of the complex numbers $\mathbb{C}$ among real algebras (Frobenius,
-Hurwitz, Pontryagin, and Mazur--Gelfand) presuppose division-algebra invertibility,
-associativity, finite dimensionality, or a multiplicative norm or topology. For any unital
-$\mathbb{R}$-algebra $A$ with $1_A \neq 0$ (not assumed associative, commutative, division,
-normed, or finite-dimensional) and any prescribed triple $(a_1, a_2, a_3) \in A^3$, let
-$\mathcal{C}(a_1, a_2, a_3)$ denote the zero locus of the symmetrized binary-product operator
+Hurwitz and composition-algebra theory, Pontryagin, Mazur, and Gelfand) presuppose
+division-algebra invertibility, associativity, finite dimensionality, or a multiplicative
+quadratic form, norm, or topology. For any unital $\mathbb{R}$-algebra $A$ with $1_A \neq 0$
+(not assumed associative, commutative, division, normed, or finite-dimensional) and any three
+prescribed points $(a_1, a_2, a_3) \in A^3$, let $\mathcal{C}(a_1, a_2, a_3)$ denote the zero
+locus of the symmetrized binary-product operator
 $D_{\mathrm{sym}}(w; a_1, a_2, a_3) := \frac{1}{2}\sum_{m \neq n}(w - a_m)\cdot(w - a_n)$. We
 prove that $\emptyset \neq \mathcal{C}(a_1, a_2, a_3) \subseteq \operatorname{conv}\{a_1, a_2, a_3\}$
 holds for all $a_1, a_2, a_3 \in A$ if and only if either $A = \mathbb{R}\cdot 1_A$ or
-$\dim_{\mathbb{R}} A = 2$ with a generator $i \in A$ satisfying $i^2 = -1_A$ ($A \cong \mathbb{C}$);
-the forward proof uses only balanced-triple line containment and anchored-triple plane
-intersection (without barycentric positivity), and the converse avoids the Fundamental Theorem
-of Algebra. For degree~$2$ the analogue holds in every unital $\mathbb{R}$-algebra, whereas
-weakening universal to existential cubic containment $\mathcal{C}(a_1, a_2, a_3) \cap
-\operatorname{conv}\{a_1, a_2, a_3\} \neq \emptyset$ admits the dual numbers
-$\mathbb{R}[\varepsilon]/(\varepsilon^2)$ (and every square-zero extension
-$\mathbb{R} \oplus V$ with $V^2 = 0$) as well as $\mathbb{R}[j]/(j^2 - 1)$, while excluding
-$\mathbb{R}^3$, the quaternions $\mathbb{H}$, and the octonions $\mathbb{O}$.
+$\dim_{\mathbb{R}} A = 2$ with a generator $i \in A$ satisfying $i^2 = -1_A$ ($A \cong \mathbb{C}$):
+balanced triples force each nonzero square fiber to be a sign pair, anchored triples place each
+square $u^2$ in $\operatorname{span}_{\mathbb{R}}\{1_A, u\}$ (determining the full product from
+its Jordan symmetrization once $\dim_{\mathbb{R}} A \le 2$), and the converse avoids the
+Fundamental Theorem of Algebra. For degree~$2$ the analogue holds in every unital
+$\mathbb{R}$-algebra, whereas existential cubic containment $\mathcal{C}(a_1, a_2, a_3) \cap
+\operatorname{conv}\{a_1, a_2, a_3\} \neq \emptyset$ admits $\mathbb{R}[\varepsilon]/(\varepsilon^2)$,
+every square-zero extension $\mathbb{R} \oplus V$ ($V^2 = 0$), and $\mathbb{R}[j]/(j^2 - 1)$,
+while excluding $\mathbb{R}^3$, $\mathbb{H}$, and $\mathbb{O}$.
 \end{abstract}
 
 \maketitle
@@ -72,61 +74,71 @@ division algebras such as the Cayley octonions $\OO$, and infinite-dimensional o
 function algebras. What intrinsic property forces the relation $i^2 = -1$ without assuming in
 advance that nonzero elements are invertible?
 
-Four classical theorems answer this question inside restricted subcategories of algebras:
+Four classical lines of structure theorems single out $\R$ and $\C$ inside restricted
+subcategories of algebras:
 \begin{enumerate}
 \item Frobenius~\cite{Frobenius1878} proved in 1878 that the only finite-dimensional
 associative division algebras over $\R$ are $\R$, $\C$, and $\HH$ (leaving $\C$ as the unique
 proper commutative member).
-\item Hurwitz~\cite{Hurwitz1898} proved in 1898 that the only unital $\R$-algebras admitting a
-\emph{positive-definite} quadratic form satisfying $\|x \cdot y\| = \|x\|\,\|y\|$ are $\R$,
-$\C$, $\HH$, and $\OO$ (allowing isotropic nondegenerate composition forms additionally admits
-the split-complex, split-quaternion, and split-octonion algebras).
+\item Hurwitz~\cite{Hurwitz1898} proved in 1898 that a finite-variable sum-of-squares
+composition identity $(x_1^2 + \dots + x_n^2)(y_1^2 + \dots + y_n^2) = z_1^2 + \dots + z_n^2$
+with bilinear $z_k(x, y)$ exists only in dimensions $n \in \{1, 2, 4, 8\}$; modern
+composition-algebra theory (see Springer and Veldkamp~\cite[Chapter~1, \S\S 1.6--1.8]{SpringerVeldkamp2000})
+classifies unital $\R$-algebras admitting a nondegenerate multiplicative quadratic form
+$N(x \cdot y) = N(x)N(y)$ up to isomorphism into the positive-definite division algebras $\R$,
+$\C$, $\HH$, $\OO$ and the isotropic split composition algebras $\R \times \R$, $M_2(\R)$, and
+the split octonions.
 \item Pontryagin~\cite{Pontryagin1932} characterized $\R$, $\C$, and $\HH$ in 1932 as the only
-connected locally compact topological division rings.
-\item Mazur~\cite{Mazur1938} and Gelfand~\cite{Gelfand1941} showed that every normed
-associative real division algebra is isomorphic to $\R$, $\C$, or $\HH$.
+connected locally compact (Hausdorff) topological division rings.
+\item Mazur~\cite{Mazur1938} announced in 1938 the classification of normed associative division
+algebras over $\R$ as $\R$, $\C$, and $\HH$, while Gelfand~\cite{Gelfand1941} proved in 1941 by
+complex-analytic resolvent methods that every complex Banach division algebra is isomorphic to
+$\C$ (yielding the commutative real normed classification via complexification).
 \end{enumerate}
-Every one of these pillars assumes from the outset either multiplicative inverses (directly
-discarding $\DD$, $\R[j]/(j^2-1)$, and $\R^n$ by fiat), associativity, finite dimensionality,
-or an analytic norm or topology.
+Every one of these pillars assumes from the outset either multiplicative inverses (discarding
+$\DD$, $\R[j]/(j^2-1)$, and $\R^n$ by hypothesis), associativity, finite dimensionality, or a
+multiplicative quadratic form, norm, or topology.
 
-In a seemingly unrelated vein, the Gauss--Lucas theorem~\cite{Lucas1879,Marden1966} states that
-for every nonconstant complex polynomial $P(z) = \prod_{k=1}^d (z - a_k)$ ($a_k \in \C$), every
-root $w$ of the derivative $P'(w) = 0$ lies in the Euclidean convex hull
-$\conv\{a_1, \dots, a_d\}$. For cubic polynomials ($d = 3$) with non-collinear roots,
-Siebeck~\cite{Siebeck1864} proved in Crelle's Journal (dated 1864, published in the 1865 volume;
-see also Marden~\cite{Marden1966} and Kalman~\cite{Kalman2008}) that the two critical points are
-the foci of the Steiner inellipse tangent to the midpoints of the nondegenerate triangle
-$\triangle a_1 a_2 a_3$. Two modern lines
-of inquiry have examined converses and extensions of the Gauss--Lucas theorem:
-Nikolov and Sendov~\cite{NikolovSendov2014} fixed the ground field $\C$ and proved that the
-only linear operators $L: \C[z] \to \C[z]$ sending every polynomial $P$ to one whose zeros lie
-in $\conv Z(P)$ (aside from linear functionals) are scalar multiples of $k$-th differentiation
-$c\,d^k/dz^k$ (building on P\'olya--Schur multiplier theory; see Craven and
-Csordas~\cite{CravenCsordas1983}); meanwhile, Ghiloni and Perotti~\cite{GhiloniPerotti2018}
-showed that over the quaternions $\HH$, naive convex-hull containment of slice-regular
-derivatives holds in degree $d = 2$ but fails for $d \ge 3$.
+In a different direction, the Gauss--Lucas theorem~\cite{Lucas1879,Marden1966} states that for
+every nonconstant complex polynomial $P(z) = \prod_{k=1}^d (z - a_k)$ ($a_k \in \C$), every root
+$w$ of the derivative $P'(w) = 0$ lies in the Euclidean convex hull $\conv\{a_1, \dots, a_d\}$.
+For cubic polynomials ($d = 3$) with non-collinear roots, Siebeck~\cite{Siebeck1864} proved in
+Crelle's Journal (dated 1864, published in the 1865 volume; see also Marden~\cite{Marden1966}
+and Kalman~\cite{Kalman2008}) that the two critical points are the foci of the Steiner inellipse
+tangent to the midpoints of the nondegenerate triangle $\triangle a_1 a_2 a_3$. Two modern lines
+of inquiry have examined operator converses and hypercomplex extensions of the Gauss--Lucas
+theorem: Nikolov and Sendov~\cite{NikolovSendov2014} fixed the ground field $\C$ and classified
+all linear operators $L: \C[z] \to \C[z]$ that do not increase the diameter of the zero set of
+every polynomial $P \in \C[z]$ (since convex-hull containment $Z(L[P]) \subseteq \conv Z(P)$
+implies $\operatorname{diam} Z(L[P]) \le \operatorname{diam} Z(P)$); meanwhile, Ghiloni and
+Perotti~\cite{GhiloniPerotti2018} showed that for slice-regular polynomial derivatives over the
+quaternions $\HH$, convex-hull containment holds in degree $d = 2$ but fails in general for
+$d \ge 3$.
 
-In this paper we study a specific structural converse for a fixed symmetrized binary-product
-operator across all unital $\R$-algebras: for any prescribed triple $(a_1, a_2, a_3) \in A^3$,
-define
+In this paper we study a fixed symmetrized binary-product operator indexed directly by three
+prescribed points across all unital $\R$-algebras: for any $(a_1, a_2, a_3) \in A^3$, define
 \begin{equation}\label{eq:Dsym_intro}
   \Dsym(w; a_1, a_2, a_3)
   := \frac{1}{2} \sum_{\substack{1 \le m, n \le 3 \\ m \neq n}} (w - a_m) \cdot (w - a_n),
 \end{equation}
 together with its zero locus
 $\Cset(a_1, a_2, a_3) := \{w \in A : \Dsym(w; a_1, a_2, a_3) = 0\}$. Because~\eqref{eq:Dsym_intro}
-uses only binary products in $A$, it requires no associativity or parenthesization convention on
-cubic polynomials. When $A$ is commutative and associative, $\Dsym(w; a_1, a_2, a_3) = 3w^2 -
-2(a_1 + a_2 + a_3)w + (a_1 a_2 + a_2 a_3 + a_3 a_1)$ coincides with the formal derivative
-$P'(w)$ of $P(X) = (X - a_1)(X - a_2)(X - a_3)$; note, however, that outside a field (e.g.\ in
-$\R^3$ or $\HH$), the full zero set of $(X - a_1)(X - a_2)(X - a_3)$ can strictly exceed
-$\{a_1, a_2, a_3\}$, whereas~\eqref{eq:Dsym_intro} and $\conv\{a_1, a_2, a_3\}$ are indexed
-directly by the prescribed triple $(a_1, a_2, a_3)$. Similarly, the real convex hull
+uses only binary products in $A$, it requires no associativity or parenthesization convention.
+When $A$ is commutative and associative, $\Dsym(w; a_1, a_2, a_3) = 3w^2 - 2(a_1 + a_2 + a_3)w +
+(a_1 a_2 + a_2 a_3 + a_3 a_1)$ coincides with the formal derivative $P'(w)$ of
+$P(X) = (X - a_1)(X - a_2)(X - a_3) \in A[X]$. Outside a field, however, prescribing three
+points $(a_1, a_2, a_3) \in A^3$ must be distinguished from prescribing the zero set of a cubic
+expression: in $\R^3$, zero divisors allow the pointwise product $(w - a_1)(w - a_2)(w - a_3)$
+to have up to eight zeros strictly exceeding $\{a_1, a_2, a_3\}$, whereas in $\HH$ absence of
+zero divisors makes the pointwise factor product $(w - a_1)(w - a_2)(w - a_3)$ vanish only at
+$\{a_1, a_2, a_3\}$ while expanding a formal product in a central indeterminate and evaluating
+under left or right slice-regular conventions~\cite{GhiloniPerotti2018} defines a different
+map that can acquire spherical zero sets. Indexing~\eqref{eq:Dsym_intro} and
+$\conv\{a_1, a_2, a_3\}$ directly by the prescribed triple $(a_1, a_2, a_3)$ avoids all
+evaluation-convention ambiguity, and the real convex hull
 $\conv\{a_1, a_2, a_3\} := \{\lambda_1 a_1 + \lambda_2 a_2 + \lambda_3 a_3 :
 \lambda_k \in \R_{\ge 0},\ \lambda_1 + \lambda_2 + \lambda_3 = 1\}$
-depends only on the underlying $\R$-vector space structure of $A$, requiring no metric, norm,
-or topology.
+uses only the underlying $\R$-vector space structure of $A$.
 
 Our main result shows that universal cubic Gauss--Lucas containment collapses the entire
 category of unital $\R$-algebras to $\R$ and $\C$, forcing $i^2 = -1_A$ from pure convexity
@@ -409,16 +421,35 @@ $q := -\beta(3\beta - 2)/[\alpha(3\alpha - 2)]$.
 Thus $u^2 \in \R \cdot u + \R \cdot 1_A$ for every $u \in A$.
 \end{proof}
 
-\begin{remark}[Minimal forward tests and relation to real quadratic algebras]\label{rem:quadratic-algebras}
-Notice that the forward proofs of Lemmas~\ref{lem:balanced} and~\ref{lem:quadratic} do not even
-use positivity of the barycentric weights in $\conv\{a_1, a_2, a_3\}$: Lemma~\ref{lem:balanced}
-requires only $\Cset(0, 0, 0) \subseteq \{0\}$ and $\Cset(0, u, -u) \subseteq \R \cdot u$ for
-$u \neq 0$, while Lemma~\ref{lem:quadratic} requires only $\Cset(0, u, 1_A) \cap
-\spn_{\R}\{1_A, u\} \neq \emptyset$. The latter condition forces $A$ to be a \emph{real
-quadratic algebra} (every $u \in A$ satisfies $u^2 = p(u)u + q(u)1_A$), recovering Frobenius's
-starting hypothesis on algebraic elements without assuming associativity, division, or finite
-dimensionality, after which Lemma~\ref{lem:balanced} eliminates nilpotents and non-central
-square roots of $+1_A$ and collapses all imaginary units $i_u^2 = -1_A$ to a single axis $\pm i$.
+\begin{remark}[Sufficient forward tests, Jordan symmetrization, and real quadratic algebras]\label{rem:quadratic-algebras}
+Three structural observations clarify Lemmas~\ref{lem:balanced} and~\ref{lem:quadratic}:
+\begin{enumerate}
+\item \emph{Sufficient forward tests and mutual independence:} Neither lemma uses positivity of
+the barycentric weights in $\conv\{a_1, a_2, a_3\}$: Lemma~\ref{lem:balanced} uses only the
+balanced test ($\Cset(0, 0, 0) \subseteq \{0\}$ and $\Cset(0, u, -u) \subseteq \R \cdot u$ for
+$u \neq 0$) to force every nonzero square fiber $\{v \in A : v^2 = u^2\}$ to be a sign pair
+$\{\pm u\}$, while Lemma~\ref{lem:quadratic} uses only the anchored intersection test
+($\Cset(0, u, 1_A) \cap \spn_{\R}\{1_A, u\} \neq \emptyset$) to place each square $u^2$ in
+$\spn_{\R}\{1_A, u\}$. These two test families are logically independent (without claiming
+absolute minimality): $\R[t]$ passes the balanced test (as an integral domain, $v^2 = u^2 \iff
+(v - u)(v + u) = 0 \iff v = \pm u$) yet fails quadraticity, whereas $\DD$ passes the anchored
+test (by Theorem~\ref{thm:sharp}(2)) yet fails the balanced test ($\Cset_{\DD}(0,0,0) = \R\varepsilon$).
+\item \emph{Recovering the full product from its Jordan symmetrization:} In~\eqref{eq:Dsym_expanded},
+the operator $\Dsym(w; a_1, a_2, a_3) = 3w^2 -\allowbreak 2(s_1 \circ w) +\allowbreak
+\frac{1}{2}\sum_{m \neq n} a_m \circ a_n$
+depends on the product of $A$ solely through the symmetrized Jordan product
+$x \circ y := \frac{1}{2}(x \cdot y + y \cdot x)$. Once $\dim_{\R} A \le 2$ is forced below,
+however, the two-sided unit axioms $1_A \cdot i = i \cdot 1_A = i$ and $i \cdot i = -1_A$
+determine the original product $x \cdot y$ completely as well.
+\item \emph{Comparison with real quadratic algebras:} A unital $\R$-algebra in which every
+$u \in A$ satisfies $u^2 = p(u)u + q(u)1_A$ is a \emph{real quadratic algebra} (studied in
+arbitrary dimension without associativity by Osborn~\cite{Osborn1962}, where decomposing
+traceless elements yields generalized Cayley--Dickson and Clifford/spin-factor algebras).
+Whereas Frobenius~\cite{Frobenius1878} derives quadraticity from finite dimensionality and
+division and Osborn~\cite{Osborn1962} assumes quadraticity as an axiom, Lemma~\ref{lem:quadratic}
+derives quadraticity from anchored triples, and Lemma~\ref{lem:balanced} collapses the traceless
+subspace to dimension at most~$1$ by forcing all solutions of $i_u^2 = -1_A$ onto $\{\pm i\}$.
+\end{enumerate}
 \end{remark}
 
 \begin{proof}[Proof of Theorem~\ref{thm:main}]
@@ -802,43 +833,42 @@ in $\aff\{1 + i, j, k\}$.
 \end{example}
 
 \subsection*{Code and verification archive}\label{rem:anc}
-The classification theorem (Theorem~\ref{thm:main}) and the existential constructions and
-counterexamples (Theorem~\ref{thm:sharp}) rest on the analytic proofs in
-Sections~\ref{sec:prelim}--\ref{sec:higher}. Table~\ref{tab:verification} maps each check in
-the standalone Python~3 script \texttt{anc/verify.py} (standard library only, using explicit
-\texttt{RuntimeError} checks) to its exact polynomial-ring, rational, or sampled-regression
-scope. Offline container replay runs via
-\begin{center}
-\small\texttt{docker run --rm --network=none --cap-drop=ALL --read-only -v "\$PWD":/workspace:ro -w /workspace python:3.12.7-slim python3 -B anc/verify.py}
-\end{center}
-and the source, verification script, and output log are archived at
-\href{https://doi.org/10.5281/zenodo.24956656}{doi:10.5281/\allowbreak zenodo.\allowbreak 24956656}
-and \url{https://github.com/tommac/gauss-lucas-imaginary-unit}.
+Theorem~\ref{thm:main} and Theorem~\ref{thm:sharp} rest on the analytic proofs in
+Sections~\ref{sec:prelim}--\ref{sec:higher}. Table~\ref{tab:verification} maps each local
+algebraic or numerical check in \texttt{anc/\allowbreak verify.py} (Python~3 standard library
+only, \texttt{Runtime\allowbreak Error}-guarded) to its exact input, assertion, and remaining
+prose-proof scope. Build-time host execution is recorded in
+\texttt{anc/\allowbreak verification-\allowbreak output.txt}, while offline read-only container
+replay is configured in \texttt{.github/\allowbreak workflows/\allowbreak verify.yml} against
+the pinned image digest
+\texttt{python:\allowbreak 3.12.7-slim@\allowbreak sha256:\allowbreak 60d9\allowbreak 996b\allowbreak 6a8a\allowbreak 3689\allowbreak d36d\allowbreak b740\allowbreak b49f\allowbreak 4327\allowbreak be3b\allowbreak e09a\allowbreak 2112\allowbreak 2bd0\allowbreak 2fb8\allowbreak 895a\allowbreak bb38\allowbreak b50d}.
+Version \texttt{v3.0.0} of the manuscript, script, and host log is archived at
+\href{https://doi.org/10.5281/zenodo.25215894}{\texttt{doi:10.5281/\allowbreak zenodo.\allowbreak 25215894}}
+and in the \href{https://github.com/tommac/gauss-lucas-imaginary-unit}{public source repository}.
 
 \begin{table}[ht]
 \centering
-\caption{Claim-to-verification inventory separating analytic proofs from symbolic polynomial-ring and sampled checks in \texttt{anc/verify.py}.}\label{tab:verification}
-\footnotesize
-\begin{tabular}{>{\raggedright\arraybackslash}p{3.8cm}>{\raggedright\arraybackslash}p{5.8cm}>{\raggedright\arraybackslash}p{2.7cm}}
+\caption{Literal claim-to-verification inventory separating analytic deductions from local algebraic and numerical checks in \texttt{anc/\allowbreak verify.py}.}\label{tab:verification}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.25\textwidth}>{\raggedright\arraybackslash}p{0.48\textwidth}>{\raggedright\arraybackslash}p{0.22\textwidth}@{}}
 \toprule
-Manuscript component & Evidence in \texttt{anc/verify.py} & Scope \\
+Manuscript component & Input \& assertion in \texttt{anc/\allowbreak verify.py} & Scope \\
 \midrule
-Theorem~\ref{thm:main} \& Lemma~\ref{lem:balanced} & Analytic proof; symbolic $\mathbb{Q}[\alpha,\beta,u]$ identity~\eqref{eq:anchored_quad} & Proof + exact $\mathbb{Q}$-ring \\
-Dual system~\eqref{eq:dual_system} & Symbolic $8$-var $\mathbb{Q}$-ring identity + $(\varepsilon,\varepsilon,1)$ regression & Exact $\mathbb{Q}$-ring + witness \\
-Branch $u_-(s)$ (Lemma~\ref{lem:uminus}) & Symbolic $\mathbb{Q}[s]$ discriminants + $19$-point FD ($<10^{-10}$) & Algebra + spot check \\
-Theorem~\ref{thm:sharp}(2) ($\DD$, $\R\times\R$) & Analytic proof; $10{,}000 + 10{,}000$ seeded float triples & Proof + regression \\
-Theorem~\ref{thm:sharp}(3) ($\R^3$, $\HH$, $\OO$) & Exact $\R^3$ parity; symbolic $\mathbb{Q}[\lambda_1,\lambda_2]$ system~\eqref{eq:H_1}--\eqref{eq:H_k} & Exact $\mathbb{Q}$-ring \\
-Example~\ref{ex:ijk} ($(i,j,k)$ arcs) & Exact $\mathbb{Q}(\sqrt{2})$ circle points inside/outside $\conv\{i,j,k\}$ & Exact $\mathbb{Q}(\sqrt{2})$ \\
+Lemma~\ref{lem:quadratic} (anchored identity~\eqref{eq:anchored_quad}) & Expands $\Dsym(\alpha u+\beta;0,u,1)$ in $\mathbb{Q}[\alpha,\beta,u]$ and checks $\beta(3\beta-2)=-\frac{1}{4}$ at $(0,\frac{1}{2})$ and $(\frac{2}{3},\frac{1}{6})$ & Exact $\mathbb{Q}$-ring; Lemma~\ref{lem:balanced} \& Thm.~\ref{thm:main} prose \\
+\addlinespace[3pt]
+Dual system~\eqref{eq:dual_system} & Expands $\Dsym(u+v\varepsilon;X_k+Y_k\varepsilon)$ in $8$-var $\mathbb{Q}$-ring + checks $X=(0,0,1)$, $Y=(1,1,0)$, $w=\varepsilon$ & Exact $\mathbb{Q}$-ring + witness \\
+\addlinespace[3pt]
+Lemma~\ref{lem:uminus} \& NF-I/II vertex & Checks $4R^2-(2s-1)^2=3$ and $(1-\frac{s}{2})^2-R^2=-\frac{3}{4}s^2$ in $\mathbb{Q}[s]$, $19$-pt FD, and selected vertex $(u_-(s),u_-(t))$ on $440+210$ grid pts & Exact $\mathbb{Q}[s]$ + float spot checks \\
+\addlinespace[3pt]
+Theorem~\ref{thm:sharp}(2) ($\DD$, $\R\times\R$ regression) & Evaluates analytic $\DD$ witness on $10{,}000$ seeded triples and searches $4$ rectangle vertices on $10{,}000$ seeded $\R\times\R$ triples & Seeded float regression; all-triple proof prose \\
+\addlinespace[3pt]
+Theorem~\ref{thm:sharp}(3) ($\R^3$, $\HH$, $\OO$) & Checks $x+y+z\neq 3$ on $\{0,2\}^3$ and expands $\Dsym(w;1+i,j,k)$ in $\mathbb{Q}[\lambda_1,\lambda_2]$ (residual $+\frac{1}{2}$ at $(0,\frac{1}{2}),(\frac{2}{3},\frac{1}{6})$) & Exact $\mathbb{Q}$ / $\mathbb{Q}$-ring; $\{0,2\}^3$ \& $\OO$ prose \\
+\addlinespace[3pt]
+Example~\ref{ex:ijk} ($(i,j,k)$ circle witnesses) & Checks $\sum\lambda_k=1$, $\sum\lambda_k^2=\frac{2}{3}$, and exact rational-square signs in $\mathbb{Q}(\sqrt{2})$ at $1$ interior and $1$ exterior point & Exact $\mathbb{Q}(\sqrt{2})$ ($2$ pts); $3$-arc geometry prose \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \begin{thebibliography}{99}
-
-\bibitem{CravenCsordas1983}
-T.~Craven and G.~Csordas, Location of zeros.~I. Real polynomials and entire functions,
-\emph{Illinois J. Math.} \textbf{27} (1983), 244--278,
-\href{https://doi.org/10.1215/ijm/1256046494}{doi:10.1215/\allowbreak ijm/\allowbreak 1256046494}.
 
 \bibitem{Frobenius1878}
 F.~G. Frobenius, Ueber lineare Substitutionen und bilineare Formen,
@@ -884,6 +914,11 @@ N.~Nikolov and B.~Sendov, A converse of the Gauss--Lucas theorem,
 \emph{Amer. Math. Monthly} \textbf{121} (2014), 541--544,
 \href{https://doi.org/10.4169/amer.math.monthly.121.06.541}{doi:10.4169/\allowbreak amer.math.monthly.121.06.541}.
 
+\bibitem{Osborn1962}
+J.~M. Osborn, Quadratic division algebras,
+\emph{Trans. Amer. Math. Soc.} \textbf{105} (1962), 202--221,
+\href{https://doi.org/10.1090/S0002-9947-1962-0140550-X}{doi:10.1090/\allowbreak S0002-9947-1962-0140550-X}.
+
 \bibitem{Pontryagin1932}
 L.~Pontryagin, \"Uber stetige algebraische K\"orper,
 \emph{Ann. of Math. (2)} \textbf{33} (1932), 163--174,
@@ -893,6 +928,11 @@ L.~Pontryagin, \"Uber stetige algebraische K\"orper,
 J.~Siebeck, Ueber eine neue analytische Behandlungsweise der Brennpunkte,
 \emph{J. Reine Angew. Math.} \textbf{64} (1865), 175--182,
 \href{https://doi.org/10.1515/crll.1865.64.175}{doi:10.1515/\allowbreak crll.1865.64.175}.
+
+\bibitem{SpringerVeldkamp2000}
+T.~A. Springer and F.~D. Veldkamp, \emph{Octonions, Jordan Algebras and Exceptional Groups},
+Springer Monographs in Mathematics, Springer, Berlin, 2000,
+\href{https://doi.org/10.1007/978-3-662-12622-6}{doi:10.1007/\allowbreak 978-3-662-12622-6}.
 
 \end{thebibliography}
 
